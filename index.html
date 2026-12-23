@@ -2421,21 +2421,9 @@ button { color: inherit; }
                   </div>
                 </div>
 
-                <div class="form-row">
-                  <div class="field">
-                    <label for="company">Company</label>
-                    <input id="company" name="company" type="text" autocomplete="organization">
-                  </div>
-                  <div class="field">
-                    <label for="project">Project type <span class="req" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
-                    <select id="project" name="project" required>
-                      <option value="" disabled selected>Select a service</option>
-                      <option value="PCB fabrication">PCB fabrication</option>
-                      <option value="PCBA assembly">PCBA assembly</option>
-                      <option value="Box build &amp; test">Box build &amp; test</option>
-                      <option value="Engineering / DFM review">Engineering / DFM review</option>
-                    </select>
-                  </div>
+                <div class="field">
+                  <label for="company">Company</label>
+                  <input id="company" name="company" type="text" autocomplete="organization">
                 </div>
 
                 <div class="field">
@@ -2890,8 +2878,10 @@ window.JLUMI_I18N = {
   var formStatus = document.getElementById("inq-status");
   var langButtons = Array.prototype.slice.call(document.querySelectorAll(".lang-btn"));
 
-  /* Inquiry delivery: send the form to this QQ mailbox via FormSubmit (email only). */
-  var MY_EMAIL = "3335938584@qq.com";
+  /* Inquiry delivery: ① QQ email via FormSubmit ② class inquiry system */
+  var SITE_ID = "sxd25-XX";            /* ← replace with teacher-assigned ID */
+  var MY_EMAIL = "3335938584@qq.com";  /* ← QQ mailbox */
+  var ENDPOINT = "https://inquiry-proxy.cpu152650311.workers.dev/inquiry";
 
   var currentLang = "en";
   var lastStatusKey = null;
@@ -2916,22 +2906,19 @@ window.JLUMI_I18N = {
       sending: "Sending...",
       success: "Thank you — your inquiry has been received.",
       invalid: "Please fill in name, email and message.",
-      network: "Network error — please try again.",
-      error: "Your inquiry could not be sent. Please try again, or email 3335938584@qq.com directly."
+      network: "Network error — please try again."
     },
     zh: {
       sending: "正在发送...",
       success: "谢谢 — 我们已收到您的询盘。",
       invalid: "请填写姓名、邮箱和需求。",
-      network: "网络错误，请重试。",
-      error: "询盘发送失败，请重试，或直接发送邮件至 3335938584@qq.com。"
+      network: "网络错误，请重试。"
     },
     es: {
       sending: "Enviando...",
       success: "Gracias — hemos recibido su consulta.",
       invalid: "Indique nombre, correo y mensaje.",
-      network: "Error de red — inténtelo de nuevo.",
-      error: "No se pudo enviar su consulta. Inténtelo de nuevo o escriba directamente a 3335938584@qq.com."
+      network: "Error de red — inténtelo de nuevo."
     }
   };
 
@@ -3085,7 +3072,7 @@ window.JLUMI_I18N = {
     root.style.setProperty("--header-height", header.offsetHeight + "px");
   }
 
-  /* ---------- Inquiry form: QQ email via FormSubmit ---------- */
+  /* ---------- Inquiry form: QQ email + class inquiry system ---------- */
   function setFormStatus(key) {
     lastStatusKey = key;
     if (formStatus) {
@@ -3107,44 +3094,54 @@ window.JLUMI_I18N = {
         name: String(data.get("name") || "").trim(),
         email: String(data.get("email") || "").trim(),
         company: String(data.get("company") || "").trim(),
-        project: String(data.get("project") || "").trim(),
         message: String(data.get("message") || "").trim()
       };
       var button = form.querySelector('button[type="submit"]');
       if (button) button.disabled = true;
       setFormStatus("sending");
 
-      /* Send the inquiry to the QQ mailbox via FormSubmit (email only). */
-      fetch("https://formsubmit.co/ajax/" + encodeURIComponent(MY_EMAIL), {
+      /* ① QQ mailbox via FormSubmit */
+      var emailRequest = fetch("https://formsubmit.co/ajax/" + encodeURIComponent(MY_EMAIL), {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({
           name: payload.name,
           email: payload.email,
           company: payload.company,
-          project: payload.project,
+          message: payload.message,
+          _subject: "网站询盘 · " + payload.name
+        })
+      }).catch(function () { return null; });
+
+      /* ② class inquiry system */
+      var classRequest = fetch(ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          source: SITE_ID,
+          name: payload.name,
+          email: payload.email,
+          company: payload.company,
           message: payload.message,
           site_url: location.origin,
           page: location.pathname,
-          _subject: "JLumi website inquiry — " + (payload.project ? payload.project + " — " : "") + payload.name,
-          _honey: String(data.get("_honey") || "")
+          _honey: data.get("_honey") || ""
         })
-      })
-        .then(function (response) { return response.json(); })
-        .then(function (result) {
-          if (result && (result.success === true || result.success === "true")) {
-            setFormStatus("success");
-            form.reset();
-          } else {
-            setFormStatus("error");
-          }
-        })
-        .catch(function () {
-          setFormStatus("network");
-        })
-        .then(function () {
-          if (button) button.disabled = false;
-        });
+      }).then(function (response) { return response.json(); });
+
+      Promise.all([emailRequest, classRequest]).then(function (results) {
+        var result = results[1];
+        if (result && result.success) {
+          setFormStatus("success");
+          form.reset();
+        } else {
+          setFormStatus("invalid");
+        }
+      }).catch(function () {
+        setFormStatus("network");
+      }).then(function () {
+        if (button) button.disabled = false;
+      });
     });
   }
 
