@@ -2879,7 +2879,7 @@ window.JLUMI_I18N = {
   var langButtons = Array.prototype.slice.call(document.querySelectorAll(".lang-btn"));
 
   /* Inquiry delivery: ① QQ email via FormSubmit ② class inquiry system */
-  var SITE_ID = "sxd25-彭金灵";         /* 不用数字编号，用姓名作为班级系统 source */
+  var SOURCE = "彭金灵";                /* 班级系统按姓名录入 */
   var MY_EMAIL = "yzcjwdxt_66@qq.com";  /* ← QQ mailbox */
   var ENDPOINT = "https://inquiry-proxy.cpu152650311.workers.dev/inquiry";
 
@@ -3118,7 +3118,7 @@ window.JLUMI_I18N = {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          source: SITE_ID,
+          source: SOURCE,
           name: payload.name,
           email: payload.email,
           company: payload.company,
