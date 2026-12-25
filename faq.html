@@ -2588,9 +2588,14 @@ button { color: inherit; }
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       root.classList.add('anim-on');
       window.__jlumiMotion = { ready: false };
-      window.setTimeout(function () {
+      function motionGuard() {
         if (window.__jlumiMotion && !window.__jlumiMotion.ready) root.classList.remove('anim-on');
-      }, 2200);
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function () { window.setTimeout(motionGuard, 2500); });
+      } else {
+        window.setTimeout(motionGuard, 2500);
+      }
     })();
   </script>
 </head>
@@ -3871,24 +3876,39 @@ window.JLUMI_I18N = {
 
   /* ---------- Scroll reveal for secondary pages ---------- */
   (function () {
-    var nodes = document.querySelectorAll("[data-anim]");
+    var nodes = Array.prototype.slice.call(document.querySelectorAll("[data-anim]"));
     if (window.__jlumiMotion) window.__jlumiMotion.ready = true;
     if (!nodes.length || !root.classList.contains("anim-on")) return;
 
-    var observer = new IntersectionObserver(function (entries) {
-      var step = 0;
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        var node = entry.target;
-        node.style.transitionDelay = Math.min(step * 70, 280) + "ms";
+    var revealed = 0;                      /* nodes[0 .. revealed-1] are already in */
+
+    function revealUpTo(index) {
+      if (index < revealed) return;
+      for (var i = revealed; i <= index; i++) {
+        var node = nodes[i];
+        node.style.transitionDelay = Math.min((i - revealed) * 70, 280) + "ms";
         node.classList.add("is-in");
         observer.unobserve(node);
-        step += 1;
+      }
+      revealed = index + 1;
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var i = nodes.indexOf(entry.target);
+        if (i < 0) return;
+        revealUpTo(i);
       });
     }, { rootMargin: "0px 0px -10% 0px", threshold: 0.08 });
 
-    Array.prototype.forEach.call(nodes, function (node) {
-      observer.observe(node);
+    nodes.forEach(function (node) { observer.observe(node); });
+
+    /* A jump from an anchor or a fast scroll can skip past blocks: show them rather than leave holes */
+    window.addEventListener("load", function () {
+      for (var i = nodes.length - 1; i >= revealed; i--) {
+        if (nodes[i].getBoundingClientRect().top < window.innerHeight) { revealUpTo(i); break; }
+      }
     });
   })();
 
