@@ -2322,11 +2322,107 @@ button { color: inherit; }
   .footer-main { grid-template-columns: 1fr; }
 }
 
+/* ---------- Motion: entrance and scroll reveal ---------- */
+@keyframes page-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* page hero: same staggered entrance as the home page */
+  .js .page-hero .section-head { animation: page-rise 620ms var(--ease) 40ms both; }
+  .js .page-hero .page-title { animation: page-rise 780ms var(--ease) 110ms both; }
+  .js .page-hero .page-hero-side > :nth-child(1) { animation: page-rise 720ms var(--ease) 250ms both; }
+  .js .page-hero .page-hero-side > :nth-child(2) { animation: page-rise 720ms var(--ease) 370ms both; }
+
+  /* blocks rise as they enter the viewport */
+  .anim-on [data-anim] {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 720ms var(--ease), transform 720ms var(--ease),
+      border-color 720ms var(--ease);
+    will-change: opacity, transform;
+  }
+  .anim-on [data-anim].is-in { opacity: 1; transform: translateY(0); }
+
+  /* hairlines draw themselves in with the block */
+  .anim-on .faq-item { border-bottom-color: transparent; }
+  .anim-on .faq-item.is-in { border-bottom-color: var(--line); }
+  .anim-on .flow-step { border-bottom-color: transparent; }
+  .anim-on .flow-step.is-in { border-bottom-color: var(--line); }
+
+  /* photographs settle out of a slight push-in */
+  .anim-on [data-anim="figure"] { transform: translateY(24px); }
+  .anim-on [data-anim="figure"] .photo-frame img {
+    transform: scale(1.05);
+    transition: transform 1100ms var(--ease);
+  }
+  .anim-on [data-anim="figure"].is-in .photo-frame img { transform: scale(1); }
+
+  /* timeline ruler is drawn left to right, then the ticks drop in */
+  .anim-on .flow-ruler { position: relative; border-top-color: transparent; }
+  .anim-on .flow-ruler::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -1px;
+    height: 1px;
+    background: var(--ink);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 900ms var(--ease) 100ms;
+  }
+  .anim-on .flow-ruler-wrap.is-in .flow-ruler::after { transform: scaleX(1); }
+  .anim-on .flow-tick::before { transform: scale(0); }
+  .anim-on .flow-ruler-wrap.is-in .flow-tick::before {
+    transform: scale(1);
+    transition: transform 340ms var(--ease);
+  }
+  .anim-on .flow-ruler-wrap.is-in .flow-tick:nth-child(1)::before { transition-delay: 220ms; }
+  .anim-on .flow-ruler-wrap.is-in .flow-tick:nth-child(2)::before { transition-delay: 300ms; }
+  .anim-on .flow-ruler-wrap.is-in .flow-tick:nth-child(3)::before { transition-delay: 380ms; }
+  .anim-on .flow-ruler-wrap.is-in .flow-tick:nth-child(4)::before { transition-delay: 460ms; }
+  .anim-on .flow-ruler-wrap.is-in .flow-tick:nth-child(5)::before { transition-delay: 540ms; }
+  .anim-on .flow-ruler-wrap.is-in .flow-tick:nth-child(6)::before { transition-delay: 620ms; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .page-hero .section-head,
+  .js .page-hero .page-title,
+  .js .page-hero .page-hero-side > * {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .anim-on [data-anim],
+  .anim-on [data-anim="figure"] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .anim-on .faq-item,
+  .anim-on .flow-step { border-bottom-color: var(--line) !important; }
+  .anim-on .flow-ruler::after { transform: scaleX(1) !important; transition: none !important; }
+  .anim-on .flow-tick::before { transform: scale(1) !important; transition: none !important; }
+  .anim-on [data-anim="figure"] .photo-frame img { transform: none !important; }
+}
+
 </style>
 
   <script>
-    document.documentElement.classList.remove('no-js');
-    document.documentElement.classList.add('js');
+    (function () {
+      var root = document.documentElement;
+      root.classList.remove('no-js');
+      root.classList.add('js');
+      if (!('IntersectionObserver' in window)) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      root.classList.add('anim-on');
+      window.__jlumiMotion = { ready: false };
+      window.setTimeout(function () {
+        if (window.__jlumiMotion && !window.__jlumiMotion.ready) root.classList.remove('anim-on');
+      }, 2200);
+    })();
   </script>
 </head>
 
@@ -2400,7 +2496,7 @@ button { color: inherit; }
         <p class="section-head"><span>The six steps</span><span class="section-rule" aria-hidden="true"></span><span>≈ 12 days</span></p>
         <h2 class="sr-only" id="flow-steps-title">From inquiry to shipment in six steps</h2>
 
-        <div class="flow-ruler-wrap">
+        <div class="flow-ruler-wrap" data-anim>
           <ol class="flow-ruler">
             <li class="flow-tick">
               <span class="flow-tick-day">Day 0</span>
@@ -2431,7 +2527,7 @@ button { color: inherit; }
 
         <ol class="flow-list">
 
-          <li class="flow-step" id="step-01">
+          <li class="flow-step" id="step-01" data-anim>
             <span class="flow-no" aria-hidden="true">01</span>
             <div class="flow-body">
               <h2>Inquiry</h2>
@@ -2453,7 +2549,7 @@ button { color: inherit; }
             </div>
           </li>
 
-          <li class="flow-step" id="step-02">
+          <li class="flow-step" id="step-02" data-anim>
             <span class="flow-no" aria-hidden="true">02</span>
             <div class="flow-body">
               <h2>Quote</h2>
@@ -2475,7 +2571,7 @@ button { color: inherit; }
             </div>
           </li>
 
-          <li class="flow-step" id="step-03">
+          <li class="flow-step" id="step-03" data-anim>
             <span class="flow-no" aria-hidden="true">03</span>
             <div class="flow-body">
               <h2>DFM &amp; sample</h2>
@@ -2503,7 +2599,7 @@ button { color: inherit; }
             </div>
           </li>
 
-          <li class="flow-step" id="step-04">
+          <li class="flow-step" id="step-04" data-anim>
             <span class="flow-no" aria-hidden="true">04</span>
             <div class="flow-body">
               <h2>Confirmation</h2>
@@ -2525,7 +2621,7 @@ button { color: inherit; }
             </div>
           </li>
 
-          <li class="flow-step" id="step-05">
+          <li class="flow-step" id="step-05" data-anim>
             <span class="flow-no" aria-hidden="true">05</span>
             <div class="flow-body">
               <h2>Production</h2>
@@ -2553,7 +2649,7 @@ button { color: inherit; }
             </div>
           </li>
 
-          <li class="flow-step" id="step-06">
+          <li class="flow-step" id="step-06" data-anim>
             <span class="flow-no" aria-hidden="true">06</span>
             <div class="flow-body">
               <h2>Shipment</h2>
@@ -2578,7 +2674,7 @@ button { color: inherit; }
         </ol>
 
         <div class="deliverables">
-          <section class="deliverable" aria-labelledby="need-title">
+          <section class="deliverable" aria-labelledby="need-title" data-anim>
             <h2 id="need-title">What we need from you</h2>
             <ul>
               <li><span>01</span>Gerber X2 or ODB++</li>
@@ -2591,7 +2687,7 @@ button { color: inherit; }
             </ul>
           </section>
 
-          <section class="deliverable" aria-labelledby="get-title">
+          <section class="deliverable" aria-labelledby="get-title" data-anim>
             <h2 id="get-title">What you get</h2>
             <ul>
               <li><span>01</span>DFM report within 24 hours</li>
@@ -2610,11 +2706,11 @@ button { color: inherit; }
 
     <section class="home-cta" aria-labelledby="flow-cta-title">
       <div class="container home-cta-inner">
-        <div>
+        <div data-anim>
           <p class="eyebrow"><span>Ready when you are</span><span class="eyebrow-rule" aria-hidden="true"></span></p>
           <h2 class="home-cta-title" id="flow-cta-title">Send the files.<br>We’ll do the rest.</h2>
         </div>
-        <a class="btn btn--light" href="index.html#view-contact">
+        <a class="btn btn--light" href="index.html#view-contact" data-anim>
           Get a quote
           <svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
@@ -3622,6 +3718,29 @@ window.JLUMI_I18N = {
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape") setNav(false);
   });
+
+  /* ---------- Scroll reveal for secondary pages ---------- */
+  (function () {
+    var nodes = document.querySelectorAll("[data-anim]");
+    if (window.__jlumiMotion) window.__jlumiMotion.ready = true;
+    if (!nodes.length || !root.classList.contains("anim-on")) return;
+
+    var observer = new IntersectionObserver(function (entries) {
+      var step = 0;
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var node = entry.target;
+        node.style.transitionDelay = Math.min(step * 70, 280) + "ms";
+        node.classList.add("is-in");
+        observer.unobserve(node);
+        step += 1;
+      });
+    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.08 });
+
+    Array.prototype.forEach.call(nodes, function (node) {
+      observer.observe(node);
+    });
+  })();
 
   /* ---------- Init ---------- */
   collectText();
