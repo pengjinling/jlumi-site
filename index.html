@@ -1918,6 +1918,410 @@ button { color: inherit; }
   .site-footer { color: #000; background: #fff; }
   .text-link { color: #000; }
 }
+
+/* =========================================================
+   Secondary pages — FAQ & How It Works
+   Same paper/ink system as the home page, only new layout parts.
+   ========================================================= */
+
+/* ---------- Cross-page header navigation ---------- */
+.nav-panel {
+  margin-left: auto;
+  margin-right: clamp(1rem, 2vw, 1.9rem);
+}
+.site-header .lang-switch { margin-left: 0; }
+.header-nav-link, .nav-panel .nav-link { white-space: nowrap; }
+.nav-list { gap: clamp(1rem, 1.8vw, 1.75rem); }
+.nav-cta-mobile { display: none; }
+
+/* ---------- Quick facts strip ---------- */
+.quickfacts {
+  background: var(--paper-2);
+  border-bottom: 1px solid var(--line);
+}
+.quickfacts-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.quickfact {
+  padding: clamp(1.35rem, 2.4vw, 1.9rem) clamp(1rem, 2vw, 1.7rem) clamp(1.2rem, 2.2vw, 1.7rem);
+  border-left: 1px solid var(--line);
+}
+.quickfact:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.quickfact-value {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(2.05rem, 3.2vw, 2.95rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+}
+.quickfact-value span {
+  margin-left: 0.16em;
+  color: var(--rust);
+  font-size: 0.4em;
+  letter-spacing: 0;
+}
+.quickfact-label {
+  margin: 0.6rem 0 0;
+  color: var(--fog);
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  line-height: 1.45;
+  text-transform: uppercase;
+}
+
+/* ---------- FAQ ---------- */
+.faq-hero .page-title { max-width: 12ch; }
+
+.faq-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 14.5rem) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5.5rem);
+  align-items: start;
+}
+
+.faq-index {
+  position: sticky;
+  top: calc(var(--header-height) + 2.25rem);
+}
+.faq-index-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0 0 0.85rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--ink);
+  color: var(--fog);
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.13em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.faq-index-head span:last-child { color: var(--rust); }
+.faq-index ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.faq-index li { border-bottom: 1px solid var(--line); }
+.faq-index a {
+  display: grid;
+  grid-template-columns: 1.85rem minmax(0, 1fr);
+  gap: 0.35rem;
+  padding: 0.58rem 0;
+  color: var(--fog);
+  font-size: 0.82rem;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: color 160ms var(--ease);
+}
+.faq-index a span {
+  color: #BBA98F;
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  line-height: 1.9;
+  transition: color 160ms var(--ease);
+}
+.faq-index a:hover { color: var(--ink); }
+.faq-index a:hover span { color: var(--rust-light); }
+.faq-index a.is-current { color: var(--ink); }
+.faq-index a.is-current span { color: var(--rust); }
+
+.faq-list { border-top: 1px solid var(--ink); }
+.faq-item {
+  padding: clamp(1.45rem, 2.6vw, 2.05rem) 0 clamp(1.5rem, 2.7vw, 2.15rem);
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: calc(var(--header-height) + 2rem);
+}
+.faq-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.faq-no {
+  color: var(--rust);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1;
+}
+.faq-tag {
+  padding: 0.22rem 0.55rem;
+  border: 1px solid var(--line);
+  color: var(--fog);
+  font-family: var(--mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.11em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.faq-q {
+  max-width: 32ch;
+  margin: 0.7rem 0 0.7rem;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(1.28rem, 2vw, 1.72rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.14;
+  text-wrap: pretty;
+}
+.faq-a {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--fog);
+  font-size: 0.98rem;
+  line-height: 1.72;
+  text-wrap: pretty;
+}
+.faq-a strong { color: var(--ink); font-weight: 500; }
+
+.faq-figure { margin: clamp(1.9rem, 3.2vw, 2.75rem) 0 0; }
+.faq-figure .photo-frame { aspect-ratio: 16 / 7; }
+.faq-figure figcaption { margin-top: 0.7rem; }
+
+/* ---------- How it works ---------- */
+.flow-ruler-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.flow-ruler {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  min-width: 44rem;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+  list-style: none;
+}
+.flow-tick {
+  position: relative;
+  padding: 1.15rem 1rem 1.2rem;
+  border-left: 1px solid var(--line);
+}
+.flow-tick:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.flow-tick::before {
+  content: "";
+  position: absolute;
+  top: -3.5px;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--rust);
+}
+.flow-tick:first-child::before { left: 0; }
+.flow-tick-day {
+  display: block;
+  color: var(--rust);
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.flow-tick-label {
+  display: block;
+  margin-top: 0.32rem;
+  color: var(--fog);
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.flow-list {
+  margin: clamp(1.5rem, 3vw, 2.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.flow-step {
+  display: grid;
+  grid-template-columns: clamp(3rem, 5vw, 4.4rem) minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 2.75rem);
+  padding: clamp(1.75rem, 3.1vw, 2.55rem) 0;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: calc(var(--header-height) + 2rem);
+}
+.flow-no {
+  color: #C9B7A0;
+  font-family: var(--display);
+  font-size: clamp(2.1rem, 3.3vw, 3rem);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+}
+.flow-body h2 {
+  margin: 0 0 0.45rem;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 2.4vw, 2.15rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.06;
+}
+.flow-body > p {
+  max-width: 56ch;
+  margin: 0;
+  color: var(--fog);
+  font-size: 0.98rem;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+.flow-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.15rem 0 0;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--line);
+}
+.flow-meta dt {
+  color: var(--fog);
+  font-family: var(--mono);
+  font-size: 0.53rem;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.flow-meta dd {
+  margin: 0.3rem 0 0;
+  color: var(--ink);
+  font-size: 0.87rem;
+  line-height: 1.5;
+}
+.flow-figure {
+  max-width: 32rem;
+  margin: 1.4rem 0 0;
+}
+.flow-figure .photo-frame { aspect-ratio: 16 / 9; }
+.flow-figure figcaption { margin-top: 0.65rem; }
+
+.deliverables {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 5vw, 4.5rem);
+  margin-top: clamp(2.75rem, 4.5vw, 3.75rem);
+}
+.deliverable h2 {
+  margin: 0 0 0.85rem;
+  color: var(--fog);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.deliverable ul {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+  list-style: none;
+}
+.deliverable li {
+  padding: 0.78rem 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+.deliverable li span {
+  margin-right: 0.7rem;
+  color: var(--rust);
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+}
+
+/* ---------- Footer link columns ---------- */
+.footer-main { grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.52fr) minmax(0, 0.52fr); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1120px) {
+  .nav-panel {
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .site-header .lang-switch { margin-left: auto; }
+  .site-header .nav-toggle { display: inline-flex; margin-left: 0.5rem; }
+}
+
+@media (max-width: 980px) {
+  .quickfacts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .quickfact { border-left: 1px solid var(--line); }
+  .quickfact:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .quickfact:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+  .faq-shell { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .faq-index, .faq-list { min-width: 0; }
+  .faq-index { position: static; }
+  .faq-index-head { margin-bottom: 0.65rem; }
+  .faq-index ol {
+    min-width: 0;
+    display: flex;
+    gap: 0.45rem;
+    overflow-x: auto;
+    padding-bottom: 0.35rem;
+    scrollbar-width: none;
+  }
+  .faq-index ol::-webkit-scrollbar { display: none; }
+  .faq-index li {
+    flex: 0 0 auto;
+    border: 1px solid var(--line);
+  }
+  .faq-index a {
+    display: flex;
+    gap: 0.4rem;
+    padding: 0.45rem 0.7rem;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+  .faq-index a span { line-height: 1.5; }
+  .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-brand { grid-column: 1 / -1; }
+}
+
+@media (max-width: 760px) {
+  .deliverables { grid-template-columns: 1fr; gap: 2.25rem; }
+  .flow-meta { grid-template-columns: 1fr; gap: 0.75rem; }
+  .flow-meta div {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 0.6rem;
+    align-items: baseline;
+  }
+  .flow-meta dd { margin: 0; }
+  .flow-step { grid-template-columns: 2.4rem minmax(0, 1fr); gap: 0.9rem; }
+  .flow-no { font-size: 1.9rem; }
+  .faq-q { max-width: 100%; }
+  .faq-figure .photo-frame { aspect-ratio: 4 / 3; }
+}
+
+@media (max-width: 520px) {
+  .quickfact-value { font-size: 2rem; }
+  .quickfact-label { font-size: 0.54rem; }
+  .footer-main { grid-template-columns: 1fr; }
+}
+
 </style>
 
   <script>
@@ -1926,7 +2330,7 @@ button { color: inherit; }
   </script>
 </head>
 
-<body id="top">
+<body id="top" data-page="home">
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress" aria-hidden="true"></div>
 
@@ -1945,14 +2349,32 @@ button { color: inherit; }
         <span class="brand-meta">PCB &amp; PCBA</span>
       </div>
 
+      <nav class="nav-panel" id="nav-panel" aria-label="Sections">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#view-capabilities">Capabilities</a></li>
+          <li><a class="nav-link" href="#view-factory">Factory</a></li>
+          <li><a class="nav-link" href="faq.html">FAQ</a></li>
+          <li><a class="nav-link" href="how-it-works.html">How it works</a></li>
+        </ul>
+        <a class="nav-cta nav-cta-mobile" href="#view-contact">Get a quote</a>
+      </nav>
+
       <div class="lang-switch" role="group" aria-label="Language">
         <svg class="lang-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.2" stroke="currentColor" stroke-width="1.3"/><path d="M2.9 10h14.2M10 2.8c2.1 1.9 3.2 4.3 3.2 7.2s-1.1 5.3-3.2 7.2c-2.1-1.9-3.2-4.3-3.2-7.2S7.9 4.7 10 2.8Z" stroke="currentColor" stroke-width="1.1"/></svg>
         <button class="lang-btn" type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
         <button class="lang-btn" type="button" data-lang="zh" lang="zh-CN" aria-label="简体中文" aria-pressed="false">中文</button>
         <button class="lang-btn" type="button" data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button>
       </div>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel">
+        <span>Menu</span>
+        <span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span></span>
+      </button>
+
     </div>
   </header>
+
+  <div class="nav-scrim" aria-hidden="true"></div>
 
   <main id="main">
 
@@ -2460,6 +2882,16 @@ button { color: inherit; }
         </div>
 
         <div class="footer-col">
+          <p class="footer-heading">Pages</p>
+          <ul class="footer-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="how-it-works.html">How it works</a></li>
+            <li><a href="#view-contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
           <p class="footer-heading">Contact</p>
           <ul class="footer-list footer-list--contact">
             <li>yzcjwdxt_66@qq.com</li>
@@ -2670,7 +3102,124 @@ window.JLUMI_I18N = {
     "Technician testing a board at a functional test bench at JLumi": "技术员在 JLumi 的功能测试台测试电路板",
     "Two operators working beside an SMT line in JLumi’s Shenzhen factory": "两名操作员在 JLumi 深圳工厂的 SMT 产线旁工作",
     "Layers, quantity, finishes, timeline — or just tell us what you’re building.": "层数、数量、表面处理、交期——或者直接告诉我们您要做什么。",
-    "We usually reply within one business day. We only use these details to answer your inquiry.": "我们通常会在一个工作日内回复。我们仅使用这些信息来回复您的询盘。"
+    "We usually reply within one business day. We only use these details to answer your inquiry.": "我们通常会在一个工作日内回复。我们仅使用这些信息来回复您的询盘。",
+    "FAQ": "常见问题",
+    "How it works": "下单流程",
+    "How It Works": "从询盘到出货",
+    "Get a quote": "获取报价",
+    "Support": "客户支持",
+    "Frequently Asked Questions": "常见问题解答",
+    "Pricing, lead time, files, freight, payment — what every engineer asks before the first order, answered here so you don’t have to wait for a reply.": "报价、交期、文件、运费、付款——每个工程师在下第一单前都会问的事，这里直接写清楚，不用等我们回消息。",
+    "Ask something else": "还有其他问题",
+    "h": "小时",
+    "pcs": "片起",
+    "Quote turnaround": "报价时效",
+    "Sample lead time": "打样周期",
+    "Minimum order": "起订量",
+    "Index": "目录",
+    "8 questions": "8 个问题",
+    "Quote speed": "报价速度",
+    "Order size": "起订与打样",
+    "Files": "文件要求",
+    "Freight": "运费与时效",
+    "Payment": "付款方式",
+    "Standards": "认证标准",
+    "Defects": "不良处理",
+    "NDA": "保密协议",
+    "Pricing": "价格",
+    "Warranty": "质保",
+    "Legal": "法务",
+    "Sections": "站内导航",
+    "Reply targets": "响应指标",
+    "Question index": "问题目录",
+    "How fast can I get a quote?": "报价要等多久？",
+    "Standard 2–8 layer boards are quoted within 4 business hours; HDI and backplanes the same day. Send Gerber, BOM, quantity and surface finish — the reply comes back with DFM notes, not just a number.": "2–8 层常规板 4 个工作小时内出价，HDI 和背板当天回复。发来 Gerber、BOM、数量和表面处理即可，回复里给的是 DFM 建议，不只是一个价格。",
+    "What is the minimum order, and how long does a sample take?": "起订量是多少？打样要多久？",
+    "Prototypes start at 5 pieces, and there is no minimum once you move to volume. Five-piece samples ship in 24 hours for 2–4 layers and 48–72 hours for 6 layers and up; the sample charge is credited against your first volume order above US$2,000.": "打样 5 片起，转批量后没有最低限制。2–4 层的 5 片样 24 小时出货，6 层以上 48–72 小时；样品费可在首单满 2,000 美元时抵扣。",
+    "Which files should I send?": "我需要提供哪些文件？",
+    "Gerber X2 or ODB++, a BOM with manufacturer part numbers, a pick-and-place file if we assemble, plus stack-up or impedance notes. Every file is checked free before you commit to an order, and questions come back the same day.": "Gerber X2 或 ODB++、带厂商料号的 BOM，要贴片的话再加坐标文件，以及叠层或阻抗说明。所有文件先免费检查，当天回复问题，确认无误再下单。",
+    "How is freight calculated, and how fast is delivery?": "运费怎么算？多久能到？",
+    "DDP door to door from Shenzhen: air in 3–5 working days, sea in 25–30. Freight is quoted per shipment on actual weight and volume, with duties and final delivery already inside the DDP price.": "深圳 DDP 门到门：空运 3–5 个工作日，海运 25–30 天。运费按每票实际重量和体积核算，关税和派送已经包含在 DDP 价格里。",
+    "Fig. 07": "图 07",
+    "Solder-mask samples — five finishes, one standard": "阻焊样板——五种颜色，一个标准",
+    "What are your payment terms?": "付款方式是什么？",
+    "30% T/T deposit with the PO, 70% before shipment. PayPal is accepted on samples under US$500, and net-30 terms are available after three completed orders.": "下单付 30% T/T 定金，发货前付清 70%。500 美元以下样品可用 PayPal，合作满三单后可申请 net-30 账期。",
+    "Which standards and certifications do you work to?": "你们按哪些标准认证生产？",
+    "IATF 16949, ISO 9001:2015 and UL E354321, built to IPC Class 2 or 3 as specified. RoHS and REACH declarations ship with every lot, and material certificates are available on request.": "IATF 16949、ISO 9001:2015 与 UL E354321，按要求的 IPC 2 级或 3 级生产。每批货附 RoHS 与 REACH 声明，材料证书可随时索取。",
+    "What happens if boards fail inspection?": "板子检验不合格怎么办？",
+    "Boards are checked against IPC-A-600 and IPC-A-610 before packing, with AOI and X-ray records kept per lot. Verified workmanship defects are remade or credited free inside a 12-month warranty.": "出货前按 IPC-A-600 与 IPC-A-610 检验，AOI 与 X 光记录按批次留存。经确认的工艺不良，12 个月质保内免费重做或抵扣。",
+    "Will you sign an NDA?": "可以签保密协议吗？",
+    "Yes — a mutual NDA is signed within one business day of your request. Files stay access-controlled, your designs are never shown to other customers, and tooling remains your property.": "可以，收到申请后一个工作日内签双向 NDA。文件权限受控，设计不会给其他客户看，模具和菲林归你所有。",
+    "Still not answered": "还有没答到的",
+    "Ask us directly.": "直接问我们。",
+    "We answer within one business day.": "一个工作日内回复。",
+    "Contact us": "联系我们",
+    "Pages": "页面",
+    "From the first email to the box on your dock: six steps, about twelve days, and one engineer who stays with your project the whole way.": "从第一封邮件到货到你仓库：六步、大约十二天，一位工程师全程跟到底。",
+    "Start an inquiry": "发起询盘",
+    "The six steps": "六个步骤",
+    "≈ 12 days": "约 12 天",
+    "From inquiry to shipment in six steps": "从询盘到出货的六个步骤",
+    "Day 0": "第 0 天",
+    "Day 0–1": "第 0–1 天",
+    "Day 1–3": "第 1–3 天",
+    "Day 3–4": "第 3–4 天",
+    "Day 4–10": "第 4–10 天",
+    "Day 10–12": "第 10–12 天",
+    "Inquiry": "询盘",
+    "Quote": "报价",
+    "DFM & sample": "DFM 与打样",
+    "Confirmation": "确认订单",
+    "Production": "生产",
+    "One email is enough to start. Attach whatever you have — we tell you what is missing the same day.": "一封邮件就能开始。手上有什么先发什么，缺的部分我们当天告诉你。",
+    "You send": "你提供",
+    "We return": "我们回复",
+    "Typical": "通常",
+    "Gerber, BOM, quantity, finish, target date": "Gerber、BOM、数量、工艺、目标交期",
+    "File check and open questions": "文件检查与待确认问题",
+    "Same day": "当天",
+    "An engineer — not a sales bot — reviews the stack-up, then prices the board with lead time and freight.": "由工程师而不是销售机器人看叠层，再给出含交期和运费的价格。",
+    "Final files and quantities": "最终文件与数量",
+    "Quotation, DFM notes, freight options": "报价单、DFM 建议、运费方案",
+    "4 business hours": "4 个工作小时",
+    "A free DFM report flags what would cost you yield, then five boards come off the line for your bench.": "先出一份免费的 DFM 报告，指出会吃掉良率的地方，再下 5 片到你桌上验证。",
+    "Approval to build samples": "确认打样",
+    "5 boards and a first-article report": "5 片板与首件报告",
+    "24–72 hours": "24–72 小时",
+    "Fig. 08": "图 08",
+    "Bare boards, before assembly": "光板，贴装之前",
+    "You approve the sample and the proforma invoice; a 30% deposit books your slot on the line.": "样品和形式发票确认后，30% 定金即锁定产线排期。",
+    "PO and 30% deposit": "采购订单与 30% 定金",
+    "Proforma invoice and a production slot": "形式发票与产线排期",
+    "Boards run under one quality system — imaging, assembly, AOI, X-ray and functional test — and the lot record travels with them.": "从成像、贴装到 AOI、X 光与功能测试都在同一套质量体系里跑，批次记录随板走。",
+    "Nothing. We update you daily": "无需提供，我们每天同步进度",
+    "WIP photos and test records": "在制照片与测试记录",
+    "5–7 working days": "5–7 个工作日",
+    "Fig. 09": "图 09",
+    "SMT line — Shenzhen": "SMT 产线——深圳",
+    "Serialized, packed and documented, then DDP to your door in three to five days by air.": "编号、包装、出单证，然后 DDP 空运 3–5 天到你门口。",
+    "Delivery address and import details": "收货地址与进口信息",
+    "Invoice, packing list, tracking": "发票、装箱单、物流单号",
+    "3–5 days by air": "空运 3–5 天",
+    "What we need from you": "你需要提供的",
+    "Gerber X2 or ODB++": "Gerber X2 或 ODB++",
+    "BOM with manufacturer part numbers": "带厂商料号的 BOM",
+    "Pick-and-place file, if we assemble": "坐标文件（如需贴片）",
+    "Quantity and target unit price": "数量与目标单价",
+    "Surface finish, solder-mask colour": "表面处理与阻焊颜色",
+    "Compliance needs — RoHS, UL, IPC class": "合规要求——RoHS、UL、IPC 等级",
+    "Delivery address and Incoterm": "收货地址与贸易术语",
+    "What you get": "你会拿到",
+    "DFM report within 24 hours": "24 小时内的 DFM 报告",
+    "Quotation with lead time and freight": "含交期与运费的报价单",
+    "First article and sample photos": "首件确认与样品照片",
+    "AOI, X-ray and FCT records": "AOI、X 光与功能测试记录",
+    "Lot-level traceability and serial numbers": "批次追溯与序列号",
+    "Commercial invoice and packing list": "商业发票与装箱单",
+    "One engineer who answers, start to finish": "一位工程师从头跟到尾",
+    "Ready when you are": "随时可以开始",
+    "Send the files.": "把文件发来。",
+    "We’ll do the rest.": "剩下的交给我们。"
   },
   "es": {
     "Skip to content": "Saltar al contenido",
@@ -2855,7 +3404,124 @@ window.JLUMI_I18N = {
     "Technician testing a board at a functional test bench at JLumi": "Técnico probando una placa en un banco de pruebas funcionales de JLumi",
     "Two operators working beside an SMT line in JLumi’s Shenzhen factory": "Dos operadores junto a una línea SMT en la fábrica de JLumi en Shenzhen",
     "Layers, quantity, finishes, timeline — or just tell us what you’re building.": "Capas, cantidad, acabados, plazos... o simplemente cuéntenos qué está construyendo.",
-    "We usually reply within one business day. We only use these details to answer your inquiry.": "Normalmente respondemos en un día hábil. Solo usamos estos datos para responder a su consulta."
+    "We usually reply within one business day. We only use these details to answer your inquiry.": "Normalmente respondemos en un día hábil. Solo usamos estos datos para responder a su consulta.",
+    "FAQ": "FAQ",
+    "How it works": "Cómo funciona",
+    "How It Works": "Cómo funciona",
+    "Get a quote": "Pedir cotización",
+    "Support": "Soporte",
+    "Frequently Asked Questions": "Preguntas frecuentes",
+    "Pricing, lead time, files, freight, payment — what every engineer asks before the first order, answered here so you don’t have to wait for a reply.": "Precio, plazo, archivos, flete y pago: lo que todo ingeniero pregunta antes del primer pedido, respondido aquí para que no tenga que esperar.",
+    "Ask something else": "Preguntar otra cosa",
+    "h": "h",
+    "pcs": "uds",
+    "Quote turnaround": "Tiempo de cotización",
+    "Sample lead time": "Plazo de muestra",
+    "Minimum order": "Pedido mínimo",
+    "Index": "Índice",
+    "8 questions": "8 preguntas",
+    "Quote speed": "Velocidad de cotización",
+    "Order size": "Pedido y muestra",
+    "Files": "Archivos",
+    "Freight": "Flete",
+    "Payment": "Pago",
+    "Standards": "Normas",
+    "Defects": "Defectos",
+    "NDA": "NDA",
+    "Pricing": "Precio",
+    "Warranty": "Garantía",
+    "Legal": "Legal",
+    "Sections": "Secciones",
+    "Reply targets": "Tiempos de respuesta",
+    "Question index": "Índice de preguntas",
+    "How fast can I get a quote?": "¿En cuánto tiempo recibo una cotización?",
+    "Standard 2–8 layer boards are quoted within 4 business hours; HDI and backplanes the same day. Send Gerber, BOM, quantity and surface finish — the reply comes back with DFM notes, not just a number.": "Las placas estándar de 2–8 capas se cotizan en 4 horas hábiles; HDI y backplanes el mismo día. Envíe Gerber, BOM, cantidad y acabado: la respuesta incluye notas DFM, no solo un precio.",
+    "What is the minimum order, and how long does a sample take?": "¿Cuál es el pedido mínimo y cuánto tarda una muestra?",
+    "Prototypes start at 5 pieces, and there is no minimum once you move to volume. Five-piece samples ship in 24 hours for 2–4 layers and 48–72 hours for 6 layers and up; the sample charge is credited against your first volume order above US$2,000.": "Los prototipos empiezan en 5 piezas y no hay mínimo al pasar a volumen. Las muestras de 5 piezas salen en 24 horas para 2–4 capas y en 48–72 horas para 6 capas o más; el cargo se descuenta en su primer pedido de volumen superior a US$2.000.",
+    "Which files should I send?": "¿Qué archivos debo enviar?",
+    "Gerber X2 or ODB++, a BOM with manufacturer part numbers, a pick-and-place file if we assemble, plus stack-up or impedance notes. Every file is checked free before you commit to an order, and questions come back the same day.": "Gerber X2 u ODB++, una BOM con números de parte, el archivo de posicionamiento si ensamblamos, y notas de apilado o impedancia. Revisamos todo gratis antes de que confirme el pedido y respondemos el mismo día.",
+    "How is freight calculated, and how fast is delivery?": "¿Cómo se calcula el flete y cuánto tarda la entrega?",
+    "DDP door to door from Shenzhen: air in 3–5 working days, sea in 25–30. Freight is quoted per shipment on actual weight and volume, with duties and final delivery already inside the DDP price.": "DDP puerta a puerta desde Shenzhen: aéreo en 3–5 días hábiles, marítimo en 25–30. El flete se cotiza por envío según peso y volumen reales, con aranceles y entrega incluidos en el precio DDP.",
+    "Fig. 07": "Fig. 07",
+    "Solder-mask samples — five finishes, one standard": "Muestras de máscara de soldadura: cinco acabados, un estándar",
+    "What are your payment terms?": "¿Cuáles son las condiciones de pago?",
+    "30% T/T deposit with the PO, 70% before shipment. PayPal is accepted on samples under US$500, and net-30 terms are available after three completed orders.": "30% por T/T con la orden y 70% antes del envío. Aceptamos PayPal en muestras de menos de US$500 y ofrecemos net-30 tras tres pedidos completados.",
+    "Which standards and certifications do you work to?": "¿Con qué normas y certificaciones trabajan?",
+    "IATF 16949, ISO 9001:2015 and UL E354321, built to IPC Class 2 or 3 as specified. RoHS and REACH declarations ship with every lot, and material certificates are available on request.": "IATF 16949, ISO 9001:2015 y UL E354321, fabricadas según IPC clase 2 o 3. Cada lote incluye declaraciones RoHS y REACH, y los certificados de material están disponibles a pedido.",
+    "What happens if boards fail inspection?": "¿Qué pasa si las placas no pasan la inspección?",
+    "Boards are checked against IPC-A-600 and IPC-A-610 before packing, with AOI and X-ray records kept per lot. Verified workmanship defects are remade or credited free inside a 12-month warranty.": "Las placas se revisan según IPC-A-600 e IPC-A-610 antes de embalar, con registros de AOI y rayos X por lote. Los defectos de fabricación verificados se rehacen o abonan sin costo dentro de una garantía de 12 meses.",
+    "Will you sign an NDA?": "¿Firman un NDA?",
+    "Yes — a mutual NDA is signed within one business day of your request. Files stay access-controlled, your designs are never shown to other customers, and tooling remains your property.": "Sí, firmamos un NDA mutuo en un día hábil. Los archivos tienen acceso controlado, sus diseños no se muestran a otros clientes y los útiles siguen siendo suyos.",
+    "Still not answered": "¿Falta su pregunta?",
+    "Ask us directly.": "Pregúntenos directamente.",
+    "We answer within one business day.": "Respondemos en un día hábil.",
+    "Contact us": "Contáctenos",
+    "Pages": "Páginas",
+    "From the first email to the box on your dock: six steps, about twelve days, and one engineer who stays with your project the whole way.": "Del primer correo a la caja en su muelle: seis pasos, unos doce días y un ingeniero que acompaña su proyecto de principio a fin.",
+    "Start an inquiry": "Enviar consulta",
+    "The six steps": "Los seis pasos",
+    "≈ 12 days": "≈ 12 días",
+    "From inquiry to shipment in six steps": "De la consulta al envío en seis pasos",
+    "Day 0": "Día 0",
+    "Day 0–1": "Día 0–1",
+    "Day 1–3": "Día 1–3",
+    "Day 3–4": "Día 3–4",
+    "Day 4–10": "Día 4–10",
+    "Day 10–12": "Día 10–12",
+    "Inquiry": "Consulta",
+    "Quote": "Cotización",
+    "DFM & sample": "DFM y muestra",
+    "Confirmation": "Confirmación",
+    "Production": "Producción",
+    "One email is enough to start. Attach whatever you have — we tell you what is missing the same day.": "Un correo basta para empezar. Adjunte lo que tenga: le decimos qué falta el mismo día.",
+    "You send": "Usted envía",
+    "We return": "Le devolvemos",
+    "Typical": "Habitual",
+    "Gerber, BOM, quantity, finish, target date": "Gerber, BOM, cantidad, acabado, fecha objetivo",
+    "File check and open questions": "Revisión de archivos y preguntas abiertas",
+    "Same day": "El mismo día",
+    "An engineer — not a sales bot — reviews the stack-up, then prices the board with lead time and freight.": "Un ingeniero, no un robot de ventas, revisa el apilado y cotiza la placa con plazo y flete.",
+    "Final files and quantities": "Archivos finales y cantidades",
+    "Quotation, DFM notes, freight options": "Cotización, notas DFM y opciones de flete",
+    "4 business hours": "4 horas hábiles",
+    "A free DFM report flags what would cost you yield, then five boards come off the line for your bench.": "Un informe DFM gratuito señala lo que le costaría rendimiento y luego salen cinco placas para su banco.",
+    "Approval to build samples": "Aprobación para fabricar muestras",
+    "5 boards and a first-article report": "5 placas y un informe de primera pieza",
+    "24–72 hours": "24–72 horas",
+    "Fig. 08": "Fig. 08",
+    "Bare boards, before assembly": "Placas desnudas, antes del ensamblaje",
+    "You approve the sample and the proforma invoice; a 30% deposit books your slot on the line.": "Al aprobar la muestra y la factura proforma, el depósito del 30% reserva su lugar en la línea.",
+    "PO and 30% deposit": "Orden de compra y 30% de depósito",
+    "Proforma invoice and a production slot": "Factura proforma y turno de producción",
+    "Boards run under one quality system — imaging, assembly, AOI, X-ray and functional test — and the lot record travels with them.": "Las placas pasan por un solo sistema de calidad —imagen, ensamblaje, AOI, rayos X y prueba funcional— y el registro del lote viaja con ellas.",
+    "Nothing. We update you daily": "Nada. Le informamos a diario",
+    "WIP photos and test records": "Fotos de avance y registros de prueba",
+    "5–7 working days": "5–7 días hábiles",
+    "Fig. 09": "Fig. 09",
+    "SMT line — Shenzhen": "Línea SMT — Shenzhen",
+    "Serialized, packed and documented, then DDP to your door in three to five days by air.": "Serializadas, embaladas y documentadas, con entrega DDP en tres a cinco días por vía aérea.",
+    "Delivery address and import details": "Dirección de entrega y datos de importación",
+    "Invoice, packing list, tracking": "Factura, lista de empaque, seguimiento",
+    "3–5 days by air": "3–5 días por vía aérea",
+    "What we need from you": "Lo que necesitamos de usted",
+    "Gerber X2 or ODB++": "Gerber X2 u ODB++",
+    "BOM with manufacturer part numbers": "BOM con números de parte del fabricante",
+    "Pick-and-place file, if we assemble": "Archivo de posicionamiento, si ensamblamos",
+    "Quantity and target unit price": "Cantidad y precio unitario objetivo",
+    "Surface finish, solder-mask colour": "Acabado superficial y color de máscara",
+    "Compliance needs — RoHS, UL, IPC class": "Requisitos: RoHS, UL, clase IPC",
+    "Delivery address and Incoterm": "Dirección de entrega e Incoterm",
+    "What you get": "Lo que recibe",
+    "DFM report within 24 hours": "Informe DFM en 24 horas",
+    "Quotation with lead time and freight": "Cotización con plazo y flete",
+    "First article and sample photos": "Primera pieza y fotos de muestra",
+    "AOI, X-ray and FCT records": "Registros de AOI, rayos X y FCT",
+    "Lot-level traceability and serial numbers": "Trazabilidad por lote y números de serie",
+    "Commercial invoice and packing list": "Factura comercial y lista de empaque",
+    "One engineer who answers, start to finish": "Un ingeniero que responde de principio a fin",
+    "Ready when you are": "Cuando usted quiera",
+    "Send the files.": "Envíe los archivos.",
+    "We’ll do the rest.": "Nosotros hacemos el resto."
   }
 };
 
@@ -2878,7 +3544,7 @@ window.JLUMI_I18N = {
   var formStatus = document.getElementById("inq-status");
   var langButtons = Array.prototype.slice.call(document.querySelectorAll(".lang-btn"));
 
-  /* Inquiry delivery: email is primary (FormSubmit); class system is attempted best-effort. */
+  /* Inquiry delivery: ① QQ email via FormSubmit ② class inquiry system */
   var SOURCE = "彭金灵";                /* 班级系统按姓名录入 */
   var MY_EMAIL = "yzcjwdxt_66@qq.com";  /* ← QQ mailbox */
   var ENDPOINT = "https://inquiry-proxy.cpu152650311.workers.dev/inquiry";
@@ -2886,42 +3552,73 @@ window.JLUMI_I18N = {
   var currentLang = "en";
   var lastStatusKey = null;
 
+  var PAGE_ID = (document.body && document.body.getAttribute("data-page")) || "home";
+
   var PAGE_META = {
-    en: {
-      title: "JLumi — Precision PCB & PCBA Manufacturing",
-      desc: "JLumi is a precision PCB fabrication and PCBA assembly partner in Shenzhen, China. 9 SMT lines, IATF 16949, ISO 9001 and UL certified."
+    home: {
+      en: {
+        title: "JLumi \u2014 Precision PCB & PCBA Manufacturing",
+        desc: "JLumi is a precision PCB fabrication and PCBA assembly partner in Shenzhen, China. 9 SMT lines, IATF 16949, ISO 9001 and UL certified."
+      },
+      zh: {
+        title: "JLumi \u2014 精密 PCB 与 PCBA 制造",
+        desc: "JLumi 是位于中国深圳的精密 PCB 制造与 PCBA 组装合作伙伴，拥有 9 条 SMT 产线，通过 IATF 16949、ISO 9001 与 UL 认证。"
+      },
+      es: {
+        title: "JLumi \u2014 Fabricación de precisión de PCB y PCBA",
+        desc: "JLumi es un socio de fabricación de PCB y ensamblaje de PCBA de precisión en Shenzhen, China. 9 líneas SMT, IATF 16949, ISO 9001 y certificación UL."
+      }
     },
-    zh: {
-      title: "JLumi — 精密 PCB 与 PCBA 制造",
-      desc: "JLumi 是位于中国深圳的精密 PCB 制造与 PCBA 组装合作伙伴，拥有 9 条 SMT 产线，通过 IATF 16949、ISO 9001 与 UL 认证。"
+    faq: {
+      en: {
+        title: "JLumi \u2014 Frequently Asked Questions",
+        desc: "Quote speed, minimum order, files, freight, payment and standards \u2014 the questions PCB buyers ask before the first order, answered up front."
+      },
+      zh: {
+        title: "JLumi \u2014 常见问题",
+        desc: "报价时间、起订量、文件要求、运费、付款方式与认证标准：PCB 采购在下第一单前最常问的问题，这里直接给答案。"
+      },
+      es: {
+        title: "JLumi \u2014 Preguntas frecuentes",
+        desc: "Plazos de cotización, cantidad mínima, archivos, flete, pago y normas: las respuestas que busca antes de su primer pedido."
+      }
     },
-    es: {
-      title: "JLumi — Fabricación de precisión de PCB y PCBA",
-      desc: "JLumi es un socio de fabricación de PCB y ensamblaje de PCBA de precisión en Shenzhen, China. 9 líneas SMT, IATF 16949, ISO 9001 y certificación UL."
+    "how-it-works": {
+      en: {
+        title: "JLumi \u2014 How It Works: from inquiry to shipment",
+        desc: "Six steps from inquiry to shipment: a quote in four hours, samples in 24\u201372 hours, production in 5\u20137 days, DDP delivery in 3\u20135 days."
+      },
+      zh: {
+        title: "JLumi \u2014 从询盘到出货",
+        desc: "从询盘到出货只需六步：4 小时出报价，24\u201372 小时出样，5\u20137 天生产，DDP 3\u20135 天到门。"
+      },
+      es: {
+        title: "JLumi \u2014 De la consulta al envío",
+        desc: "Seis pasos de la consulta al envío: cotización en 4 horas, muestras en 24\u201372 horas, producción en 5\u20137 días y entrega DDP en 3\u20135 días."
+      }
     }
   };
+
+  var pageMeta = PAGE_META[PAGE_ID] || PAGE_META.home;
 
   var UI = {
     en: {
       sending: "Sending...",
       success: "Thank you — your inquiry has been received.",
       invalid: "Please fill in name, email and message.",
-      network: "Network error — please try again.",
-      error: "Your inquiry could not be sent. Please try again, or email yzcjwdxt_66@qq.com directly."
+      network: "Network error — please try again."
     },
     zh: {
       sending: "正在发送...",
       success: "谢谢 — 我们已收到您的询盘。",
       invalid: "请填写姓名、邮箱和需求。",
-      network: "网络错误，请重试。",
-      error: "询盘发送失败，请重试，或直接发送邮件至 yzcjwdxt_66@qq.com。"
+      network: "网络错误，请重试。"
     },
     es: {
       sending: "Enviando...",
       success: "Gracias — hemos recibido su consulta.",
       invalid: "Indique nombre, correo y mensaje.",
-      network: "Error de red — inténtelo de nuevo.",
-      error: "No se pudo enviar su consulta. Inténtelo de nuevo o escriba directamente a yzcjwdxt_66@qq.com."
+      network: "Error de red — inténtelo de nuevo."
     }
   };
 
@@ -2984,7 +3681,7 @@ window.JLUMI_I18N = {
 
   /* ---------- Language ---------- */
   function updateMeta() {
-    var meta = PAGE_META[currentLang] || PAGE_META.en;
+    var meta = pageMeta[currentLang] || pageMeta.en;
     document.title = meta.title;
     var desc = document.querySelector('meta[name="description"]');
     if (desc) desc.setAttribute("content", meta.desc);
@@ -3075,7 +3772,7 @@ window.JLUMI_I18N = {
     root.style.setProperty("--header-height", header.offsetHeight + "px");
   }
 
-  /* ---------- Inquiry form: email-primary, class system best-effort ---------- */
+  /* ---------- Inquiry form: QQ email + class inquiry system ---------- */
   function setFormStatus(key) {
     lastStatusKey = key;
     if (formStatus) {
@@ -3103,8 +3800,21 @@ window.JLUMI_I18N = {
       if (button) button.disabled = true;
       setFormStatus("sending");
 
-      /* ① class inquiry system: best-effort background request. */
-      fetch(ENDPOINT, {
+      /* ① QQ mailbox via FormSubmit */
+      var emailRequest = fetch("https://formsubmit.co/ajax/" + encodeURIComponent(MY_EMAIL), {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          name: payload.name,
+          email: payload.email,
+          company: payload.company,
+          message: payload.message,
+          _subject: "网站询盘 · " + payload.name
+        })
+      }).catch(function () { return null; });
+
+      /* ② class inquiry system */
+      var classRequest = fetch(ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -3117,47 +3827,48 @@ window.JLUMI_I18N = {
           page: location.pathname,
           _honey: data.get("_honey") || ""
         })
-      })
-        .then(function (response) { return response.json(); })
-        .then(function (result) {
-          if (!result || !(result.success === true || result.success === "true")) {
-            console.warn("Class inquiry system did not confirm the submission.", result);
-          }
-        })
-        .catch(function (error) {
-          console.warn("Class inquiry system unavailable; the email request is handled independently.", error);
-        });
+      }).then(function (response) { return response.json(); });
 
-      /* ② QQ mailbox via FormSubmit: primary success path. */
-      fetch("https://formsubmit.co/ajax/" + encodeURIComponent(MY_EMAIL), {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({
-          name: payload.name,
-          email: payload.email,
-          company: payload.company,
-          message: payload.message,
-          _subject: "网站询盘 · " + payload.name,
-          _honey: String(data.get("_honey") || "")
-        })
-      })
-        .then(function (response) { return response.json(); })
-        .then(function (result) {
-          if (result && (result.success === true || result.success === "true")) {
-            setFormStatus("success");
-            form.reset();
-          } else {
-            setFormStatus("error");
-          }
-        })
-        .catch(function () {
-          setFormStatus("network");
-        })
-        .then(function () {
-          if (button) button.disabled = false;
-        });
+      Promise.all([emailRequest, classRequest]).then(function (results) {
+        var result = results[1];
+        if (result && result.success) {
+          setFormStatus("success");
+          form.reset();
+        } else {
+          setFormStatus("invalid");
+        }
+      }).catch(function () {
+        setFormStatus("network");
+      }).then(function () {
+        if (button) button.disabled = false;
+      });
     });
   }
+
+  /* ---------- Mobile navigation ---------- */
+  var navToggle = document.getElementById("nav-toggle");
+  var navScrim = document.querySelector(".nav-scrim");
+
+  function setNav(open) {
+    if (!header) return;
+    header.classList.toggle("nav-open", open);
+    if (navToggle) navToggle.setAttribute("aria-expanded", String(open));
+  }
+
+  if (navToggle) {
+    navToggle.addEventListener("click", function () {
+      setNav(!header.classList.contains("nav-open"));
+    });
+  }
+  if (navScrim) {
+    navScrim.addEventListener("click", function () { setNav(false); });
+  }
+  document.querySelectorAll(".nav-panel a").forEach(function (link) {
+    link.addEventListener("click", function () { setNav(false); });
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") setNav(false);
+  });
 
   /* ---------- Init ---------- */
   collectText();
