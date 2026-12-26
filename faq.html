@@ -2635,6 +2635,8 @@ button { color: inherit; }
           <li><a class="nav-link" href="index.html#view-factory">Factory</a></li>
           <li><a class="nav-link" href="faq.html" aria-current="page">FAQ</a></li>
           <li><a class="nav-link" href="how-it-works.html">How it works</a></li>
+          <li><a class="nav-link" href="shipping.html">Shipping</a></li>
+          <li><a class="nav-link" href="quote.html">Quote</a></li>
         </ul>
         <a class="nav-cta nav-cta-mobile" href="index.html#view-contact">Get a quote</a>
       </nav>
@@ -2901,6 +2903,8 @@ button { color: inherit; }
             <li><a href="index.html">Home</a></li>
             <li><a href="faq.html">FAQ</a></li>
             <li><a href="how-it-works.html">How it works</a></li>
+            <li><a href="shipping.html">Shipping</a></li>
+            <li><a href="quote.html">Quote</a></li>
             <li><a href="index.html#view-contact">Contact</a></li>
           </ul>
         </div>
@@ -3541,6 +3545,245 @@ window.JLUMI_I18N = {
 
 </script>
   <script>
+/* Shared additions for the Shipping and Quote pages (keys = exact English source text) */
+Object.assign(window.JLUMI_I18N.zh, {
+  "Shipping": "运输与交期",
+  "Quote": "报价",
+
+  "Logistics": "物流",
+  "Shipping & Delivery": "运输与交期",
+  "Packed to survive the trip, dispatched on the date we quoted, and priced before you approve. Cartons, carriers and customs — settled here, not in a chain of emails.": "包装要能扛住运输，按承诺的日期出货，在你批准之前就把价格讲清楚。纸箱、承运商、报关——都在这一页定下来，不用来回发邮件。",
+  "Get a quote with freight": "连同运费一起报价",
+  "Time to your door": "到门时间",
+  "Door to door from Shenzhen": "自深圳门到门",
+  "Day 0": "第 0 天",
+  "≈ calendar days": "≈ 自然日",
+  "Express air": "快递空运",
+  "DHL · FedEx · UPS · tracked": "DHL · FedEx · UPS · 全程可查",
+  "3–5 working days": "3–5 个工作日",
+  "Economy air": "经济空运",
+  "Consolidated · tracked": "集运 · 全程可查",
+  "6–9 working days": "6–9 个工作日",
+  "Sea freight": "海运",
+  "FCL or LCL · Shenzhen port": "整柜或拼箱 · 深圳港",
+  "25–30 days": "25–30 天",
+  "Times run from the day the carrier collects, not from the order date. On DDP lanes customs clearance and the last mile are already inside the figure.": "时效从承运商提货那天算起，不是下单那天。DDP 线路里，清关和末端派送已经算在这个天数里。",
+  "The four decisions": "四个决定",
+  "Packaging, lead time, freight terms and tracking": "包装、交期、贸易条款与物流跟踪",
+  "Packaging": "包装",
+  "Boards go into an ESD bag with desiccant, then a moisture-barrier bag whenever the finish is exposed, then a 5-ply carton with foam corners and two runs of tape. Vacuum packing on request for sea freight.": "电路板先装防静电袋并放干燥剂；表面处理外露的再加一层防潮袋；最后装 5 层瓦楞纸箱，四角泡棉、两道胶带。海运可以按要求抽真空。",
+  "Inner": "内包装",
+  "ESD bag + desiccant, 25 pieces per bundle": "防静电袋 + 干燥剂，每 25 片一捆",
+  "Outer": "外箱",
+  "5-ply carton, 20 kg maximum, foam corners": "5 层纸箱，单箱不超过 20 公斤，四角泡棉",
+  "Marking": "标示",
+  "Part number, lot, date code and PO on two sides": "两侧标注料号、批次、生产周期与订单号",
+  "Lead time": "交期",
+  "Counted in working days from file release, not from the first email. Standard boards ship inside the window below; anything tighter is booked as an express slot, so the date you are given is a date the line can hold.": "从文件确认（release）起按工作日计算，不是从第一封邮件算。常规板在下表的窗口内出货；更急的交期按加急位排产，所以给你的日期是产线守得住的日期。",
+  "Board": "板型",
+  "Typical lead time": "常规交期",
+  "2–4 layers": "2–4 层",
+  "6–8 layers": "6–8 层",
+  "10 layers and HDI": "10 层与 HDI",
+  "7–10 working days": "7–10 个工作日",
+  "5–7 working days": "5–7 个工作日",
+  "Assembly, 100–500 pcs": "组装 100–500 片",
+  "+2–3 working days": "+2–3 个工作日",
+  "Assembly, 500–5,000 pcs": "组装 500–5,000 片",
+  "+4–6 working days": "+4–6 个工作日",
+  "Freight & terms": "运费与条款",
+  "Three Incoterms, one price list. Choose the one your forwarder and your accountant both accept — we quote the same board three ways, so the comparison is like for like.": "三种贸易条款，一张价目表。挑一个你和货代、财务都认可的方式——同一块板我们按三种方式报价，方便同类项对比。",
+  "EXW Shenzhen": "EXW 深圳",
+  "You collect at the factory; export paperwork is ours to prepare.": "工厂自提，出口单证由我们准备。",
+  "FOB Shenzhen": "FOB 深圳",
+  "We deliver to the terminal and clear export; the ocean leg is yours.": "我们送到码头并办理出口报关，海运段由你负责。",
+  "DDP door": "DDP 到门",
+  "Freight, duty and last mile on us, fixed at quotation — nothing lands on your invoice later.": "运费、关税、末端派送由我们承担，报价时锁定——后面不会再冒出费用。",
+  "Tracking": "物流跟踪",
+  "The AWB number reaches you within 24 hours of dispatch, with the carrier link and a photo of the sealed carton on the scale. Before that you get WIP photos and test records, so nothing about the shipment arrives as a surprise.": "出货后 24 小时内收到运单号、承运商查询链接和过磅封箱照片。更早还有在制照片和测试记录，整票货不会出现意外。",
+  "Before dispatch": "出货前",
+  "WIP photos, AOI and test records for the lot": "在制照片、该批 AOI 与测试记录",
+  "On dispatch": "出货时",
+  "AWB, carrier link, packing list, commercial invoice": "运单号、查询链接、装箱单、商业发票",
+  "If it stalls": "卡住了",
+  "We chase the carrier daily and re-ship at our cost if the parcel is lost": "每天追承运商，丢件按我们的成本重发",
+  "Fig. 10": "图 10",
+  "Line end — boards leave here for inspection and packing": "产线末端——板子从这里下线，进入检验与包装",
+  "Subject to quotation": "以报价单为准",
+  "Working days above are typical, not contractual. The date, the Incoterm and the packing list on your quotation are what we hold ourselves to.": "上表工作日为常规参考，不构成合同条款；具体日期、贸易条款与装箱单以报价单为准。",
+  "Plan the shipment": "排一下出货",
+  "Tell us the destination.": "告诉我们目的地，",
+  "We quote the freight with the board.": "运费和板子一起报给你。",
+  "Request a quotation": "获取报价",
+
+  "Quotation": "报价",
+  "Get a Quote": "获取报价",
+  "Eight fields, one file, four business hours. Say what the board is — layers, size, finish — and an engineer prices it, with the DFM notes attached.": "八个字段、一份文件、四个工作小时。把板子说清楚——层数、尺寸、表面处理——由工程师报价，并把 DFM 建议一起给你。",
+  "See the six-step process": "看六步流程",
+  "What you get back, and the eight fields that price a board": "你会收到什么，以及报价所需的八个字段",
+  "What comes back": "你会收到什么",
+  "A price with the work in it": "价格里写清工序",
+  "Board, mask, finish, test and packing, itemised — not one number you have to trust.": "板、阻焊、表面处理、测试、包装逐项列出，而不是一个只能相信的数字。",
+  "Lead time and freight, side by side": "交期与运费并列",
+  "Standard slot or express, EXW, FOB or DDP — so the comparison is like for like.": "常规位或加急位，EXW、FOB 或 DDP——同类项对比。",
+  "DFM notes before you commit": "下单前先给 DFM",
+  "Anything that would cost you yield is flagged free, before tooling starts.": "任何会吃良率的地方，在开料之前免费标出来。",
+  "No account, no minimum, no sales calls. One engineer replies.": "不用注册、没有起订量、不打电话推销。一位工程师直接回你。",
+  "Tell us about the board": "说说这块板",
+  "Quantity": "数量",
+  "Layers": "层数",
+  "Select": "请选择",
+  "Board size (mm)": "板尺寸（毫米）",
+  "Width": "宽",
+  "Height": "高",
+  "Thickness": "板厚",
+  "Surface finish": "表面处理",
+  "HASL lead-free": "无铅喷锡",
+  "ENIG (immersion gold)": "沉金（ENIG）",
+  "Immersion silver": "沉银",
+  "Hard gold": "硬金",
+  "Standard": "常规",
+  "5-day express": "5 天加急",
+  "3-day express": "3 天加急",
+  "Scheduled batch": "排期批量",
+  "2 layers": "2 层",
+  "4 layers": "4 层",
+  "6 layers": "6 层",
+  "8 layers": "8 层",
+  "10 layers": "10 层",
+  "12 layers and up": "12 层以上",
+  "Gerber files": "Gerber 文件",
+  "Ready now": "已准备好",
+  "Need a DFM check": "先帮我查 DFM",
+  "Email": "邮箱",
+  "Name (optional)": "姓名（选填）",
+  "Request quotation": "获取报价",
+  "fields ready": "项已填",
+  "Four business hours, Monday to Friday. Files can follow by email — this form only needs the outline.": "周一至周五四个工作小时内回复。文件可以邮件补发，这里只需要大致参数。",
+  "Not sure about the specs? The FAQ answers layers, files and finishes in one line each.": "参数拿不准？层数、文件、表面处理，常见问题页各用一句话讲清了。",
+  "Read the FAQ": "看常见问题"
+});
+
+Object.assign(window.JLUMI_I18N.es, {
+  "Shipping": "Envíos",
+  "Quote": "Cotización",
+
+  "Logistics": "Logística",
+  "Shipping & Delivery": "Envíos y entrega",
+  "Packed to survive the trip, dispatched on the date we quoted, and priced before you approve. Cartons, carriers and customs — settled here, not in a chain of emails.": "Embalado para sobrevivir al viaje, despachado en la fecha cotizada y con precio antes de su aprobación. Cajas, transportistas y aduanas: resuelto aquí, no en una cadena de correos.",
+  "Get a quote with freight": "Cotizar con flete incluido",
+  "Time to your door": "Tiempo hasta su puerta",
+  "Door to door from Shenzhen": "Puerta a puerta desde Shenzhen",
+  "Day 0": "Día 0",
+  "≈ calendar days": "≈ días naturales",
+  "Express air": "Aéreo exprés",
+  "DHL · FedEx · UPS · tracked": "DHL · FedEx · UPS · con seguimiento",
+  "3–5 working days": "3–5 días hábiles",
+  "Economy air": "Aéreo económico",
+  "Consolidated · tracked": "Consolidado · con seguimiento",
+  "6–9 working days": "6–9 días hábiles",
+  "Sea freight": "Flete marítimo",
+  "FCL or LCL · Shenzhen port": "FCL o LCL · puerto de Shenzhen",
+  "25–30 days": "25–30 días",
+  "Times run from the day the carrier collects, not from the order date. On DDP lanes customs clearance and the last mile are already inside the figure.": "Los plazos cuentan desde la recogida del transportista, no desde el pedido. En rutas DDP el despacho y la última milla ya están incluidos.",
+  "The four decisions": "Cuatro decisiones",
+  "Packaging, lead time, freight terms and tracking": "Embalaje, plazo, condiciones de flete y seguimiento",
+  "Packaging": "Embalaje",
+  "Boards go into an ESD bag with desiccant, then a moisture-barrier bag whenever the finish is exposed, then a 5-ply carton with foam corners and two runs of tape. Vacuum packing on request for sea freight.": "Las placas entran en bolsa ESD con desecante; si el acabado queda expuesto, se añade bolsa barrera de humedad; luego caja de cartón de 5 capas con esquineros de espuma y doble cinta. Embalaje al vacío a solicitud para flete marítimo.",
+  "Inner": "Interior",
+  "ESD bag + desiccant, 25 pieces per bundle": "Bolsa ESD + desecante, 25 uds. por paquete",
+  "Outer": "Exterior",
+  "5-ply carton, 20 kg maximum, foam corners": "Caja de 5 capas, máx. 20 kg, esquineros de espuma",
+  "Marking": "Marcado",
+  "Part number, lot, date code and PO on two sides": "Número de pieza, lote, fecha y pedido en dos caras",
+  "Lead time": "Plazo",
+  "Counted in working days from file release, not from the first email. Standard boards ship inside the window below; anything tighter is booked as an express slot, so the date you are given is a date the line can hold.": "Se cuentan días hábiles desde la liberación de archivos, no desde el primer correo. Las placas estándar salen dentro de la ventana siguiente; lo más urgente se reserva como turno exprés, así la fecha prometida es una que la línea puede cumplir.",
+  "Board": "Placa",
+  "Typical lead time": "Plazo típico",
+  "2–4 layers": "2–4 capas",
+  "6–8 layers": "6–8 capas",
+  "10 layers and HDI": "10 capas y HDI",
+  "7–10 working days": "7–10 días hábiles",
+  "5–7 working days": "5–7 días hábiles",
+  "Assembly, 100–500 pcs": "Montaje, 100–500 uds.",
+  "+2–3 working days": "+2–3 días hábiles",
+  "Assembly, 500–5,000 pcs": "Montaje, 500–5,000 uds.",
+  "+4–6 working days": "+4–6 días hábiles",
+  "Freight & terms": "Flete y condiciones",
+  "Three Incoterms, one price list. Choose the one your forwarder and your accountant both accept — we quote the same board three ways, so the comparison is like for like.": "Tres Incoterms, una lista de precios. Elija el que acepten su transitario y su contador: cotizamos la misma placa de tres formas para comparar en igualdad.",
+  "EXW Shenzhen": "EXW Shenzhen",
+  "You collect at the factory; export paperwork is ours to prepare.": "Usted recoge en fábrica; la documentación de exportación la preparamos nosotros.",
+  "FOB Shenzhen": "FOB Shenzhen",
+  "We deliver to the terminal and clear export; the ocean leg is yours.": "Entregamos en la terminal y despachamos exportación; el tramo marítimo es suyo.",
+  "DDP door": "DDP puerta",
+  "Freight, duty and last mile on us, fixed at quotation — nothing lands on your invoice later.": "Flete, arancel y última milla por nuestra cuenta, fijados en la cotización: nada aparece después en su factura.",
+  "Tracking": "Seguimiento",
+  "The AWB number reaches you within 24 hours of dispatch, with the carrier link and a photo of the sealed carton on the scale. Before that you get WIP photos and test records, so nothing about the shipment arrives as a surprise.": "El número de AWB llega en 24 horas tras el despacho, con el enlace del transportista y una foto de la caja sellada en la báscula. Antes recibe fotos de avance y registros de prueba: nada le sorprende.",
+  "Before dispatch": "Antes del despacho",
+  "WIP photos, AOI and test records for the lot": "Fotos de avance, registros AOI y de prueba del lote",
+  "On dispatch": "Al despachar",
+  "AWB, carrier link, packing list, commercial invoice": "AWB, enlace, lista de empaque, factura comercial",
+  "If it stalls": "Si se detiene",
+  "We chase the carrier daily and re-ship at our cost if the parcel is lost": "Perseguimos al transportista a diario y reenviamos a nuestro costo si se pierde",
+  "Fig. 10": "Fig. 10",
+  "Line end — boards leave here for inspection and packing": "Final de línea: de aquí salen a inspección y embalaje",
+  "Subject to quotation": "Sujeto a cotización",
+  "Working days above are typical, not contractual. The date, the Incoterm and the packing list on your quotation are what we hold ourselves to.": "Los días hábiles son típicos, no contractuales: la fecha, el Incoterm y la lista de empaque de su cotización son lo que cumplimos.",
+  "Plan the shipment": "Planifique el envío",
+  "Tell us the destination.": "Díganos el destino.",
+  "We quote the freight with the board.": "Cotizamos el flete junto con la placa.",
+  "Request a quotation": "Solicitar cotización",
+
+  "Quotation": "Cotización",
+  "Get a Quote": "Solicitar cotización",
+  "Eight fields, one file, four business hours. Say what the board is — layers, size, finish — and an engineer prices it, with the DFM notes attached.": "Ocho campos, un archivo, cuatro horas hábiles. Diga qué placa es —capas, tamaño, acabado— y un ingeniero la cotiza con las notas DFM adjuntas.",
+  "See the six-step process": "Ver el proceso de seis pasos",
+  "What you get back, and the eight fields that price a board": "Lo que recibe y los ocho campos que cotizan una placa",
+  "What comes back": "Lo que recibe",
+  "A price with the work in it": "Un precio con el trabajo dentro",
+  "Board, mask, finish, test and packing, itemised — not one number you have to trust.": "Placa, máscara, acabado, prueba y embalaje, desglosados; no un número en el que haya que confiar.",
+  "Lead time and freight, side by side": "Plazo y flete, lado a lado",
+  "Standard slot or express, EXW, FOB or DDP — so the comparison is like for like.": "Turno estándar o exprés, EXW, FOB o DDP: comparación en igualdad.",
+  "DFM notes before you commit": "Notas DFM antes de comprometerse",
+  "Anything that would cost you yield is flagged free, before tooling starts.": "Todo lo que cueste rendimiento se señala gratis, antes de iniciar utillaje.",
+  "No account, no minimum, no sales calls. One engineer replies.": "Sin cuenta, sin mínimo, sin llamadas comerciales. Responde un ingeniero.",
+  "Tell us about the board": "Cuéntenos la placa",
+  "Quantity": "Cantidad",
+  "Layers": "Capas",
+  "Select": "Seleccione",
+  "Board size (mm)": "Tamaño de placa (mm)",
+  "Width": "Ancho",
+  "Height": "Alto",
+  "Thickness": "Espesor",
+  "Surface finish": "Acabado",
+  "HASL lead-free": "HASL sin plomo",
+  "ENIG (immersion gold)": "ENIG (oro por inmersión)",
+  "Immersion silver": "Plata por inmersión",
+  "Hard gold": "Oro duro",
+  "Standard": "Estándar",
+  "5-day express": "Exprés 5 días",
+  "3-day express": "Exprés 3 días",
+  "Scheduled batch": "Lote programado",
+  "2 layers": "2 capas",
+  "4 layers": "4 capas",
+  "6 layers": "6 capas",
+  "8 layers": "8 capas",
+  "10 layers": "10 capas",
+  "12 layers and up": "12 capas o más",
+  "Gerber files": "Archivos Gerber",
+  "Ready now": "Listo ahora",
+  "Need a DFM check": "Necesito revisión DFM",
+  "Email": "Correo",
+  "Name (optional)": "Nombre (opcional)",
+  "Request quotation": "Solicitar cotización",
+  "fields ready": "campos listos",
+  "Four business hours, Monday to Friday. Files can follow by email — this form only needs the outline.": "Cuatro horas hábiles, de lunes a viernes. Los archivos pueden ir por correo: el formulario solo necesita el resumen.",
+  "Not sure about the specs? The FAQ answers layers, files and finishes in one line each.": "¿Dudas con las especificaciones? Las preguntas frecuentes responden capas, archivos y acabados en una línea.",
+  "Read the FAQ": "Ver preguntas frecuentes"
+});
+
+  </script>
+  <script>
 /* JLumi — complete single-page brochure, multilingual. No dependencies. */
 (function () {
   "use strict";
@@ -3610,6 +3853,35 @@ window.JLUMI_I18N = {
         title: "JLumi \u2014 De la consulta al envío",
         desc: "Seis pasos de la consulta al envío: cotización en 4 horas, muestras en 24\u201372 horas, producción en 5\u20137 días y entrega DDP en 3\u20135 días."
       }
+    }
+  };
+
+  PAGE_META.shipping = {
+    en: {
+      title: "JLumi \u2014 Shipping & Delivery",
+      desc: "Packaging, lead times by layer count, EXW / FOB / DDP freight terms and tracking \u2014 how a JLumi shipment actually reaches your dock."
+    },
+    zh: {
+      title: "JLumi \u2014 运输与交期",
+      desc: "包装方式、按层数的常规交期、EXW／FOB／DDP 三种贸易条款与物流跟踪：JLumi 的一票货是怎么到你的仓库的。"
+    },
+    es: {
+      title: "JLumi \u2014 Env\u00edos y entrega",
+      desc: "Embalaje, plazos por n\u00famero de capas, condiciones EXW / FOB / DDP y seguimiento: c\u00f3mo llega realmente un env\u00edo de JLumi."
+    }
+  };
+  PAGE_META.quote = {
+    en: {
+      title: "JLumi \u2014 Get a Quote",
+      desc: "Eight fields \u2014 quantity, layers, size, thickness, finish, lead time, Gerber and email \u2014 priced by an engineer within four business hours."
+    },
+    zh: {
+      title: "JLumi \u2014 获取报价",
+      desc: "数量、层数、尺寸、板厚、表面处理、交期、Gerber 与邮箱八个字段，工程师四个工作小时内报价。"
+    },
+    es: {
+      title: "JLumi \u2014 Solicitar cotizaci\u00f3n",
+      desc: "Ocho campos \u2014 cantidad, capas, tama\u00f1o, espesor, acabado, plazo, Gerber y correo \u2014 cotizados por un ingeniero en cuatro horas h\u00e1biles."
     }
   };
 
