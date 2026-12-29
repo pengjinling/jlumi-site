@@ -3688,6 +3688,501 @@ html.anim-on .board-fig.is-in .fig-lab {
   .ind-thumb figcaption { row-gap: 0.15rem; }
 }
 
+/* ================= Day-4: design guides ================= */
+.dg-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+  max-width: 66rem;
+  margin-inline: auto;
+}
+.dg-rail { position: sticky; top: calc(var(--header-height) + 2.2rem); }
+.dg-rail-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fog);
+}
+.dg-rail ol { margin: 0 0 1.4rem; padding: 0; list-style: none; }
+.dg-rail li { border-bottom: 1px solid var(--line); }
+.dg-rail a {
+  display: flex;
+  gap: 0.7rem;
+  align-items: baseline;
+  padding: 0.55rem 0.5rem 0.55rem 0.7rem;
+  color: var(--ink-2);
+  font-size: 0.86rem;
+  line-height: 1.35;
+  border-left: 2px solid transparent;
+  transition: background 200ms var(--ease), border-color 200ms var(--ease), color 200ms var(--ease);
+}
+.dg-rail a span {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--fog);
+}
+.dg-rail a:hover { background: var(--paper-2); }
+.dg-rail a.is-current { color: var(--ink); border-left-color: var(--rust); background: rgba(16, 27, 50, 0.03); }
+.dg-rail a.is-current span { color: var(--rust); }
+.dg-rail-foot {
+  margin-top: 0.4rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--line);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fog);
+  line-height: 1.9;
+}
+.dg-rail-foot strong { color: var(--ink); font-weight: 400; }
+
+.dg-article { max-width: 47rem; }
+.dg-kicker {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rust);
+}
+.dg-title {
+  margin: 0.5rem 0 0.9rem;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.dg-standfirst {
+  font-size: clamp(1.02rem, 1.5vw, 1.16rem);
+  line-height: 1.65;
+  color: var(--fog);
+  max-width: 42rem;
+}
+.dg-byline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 1.4rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fog);
+}
+.dg-byline span + span::before { content: "·"; margin-right: 0.9rem; color: var(--line); }
+
+.dg-sec { margin-top: clamp(2.2rem, 4vw, 3.4rem); scroll-margin-top: calc(var(--header-height) + 1.5rem); }
+.dg-sec-head { display: flex; gap: 0.9rem; align-items: baseline; }
+.dg-sec-head .dg-no {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: var(--rust);
+  padding-top: 0.2rem;
+}
+.dg-sec-head h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.35rem, 2.3vw, 1.72rem);
+  line-height: 1.2;
+  color: var(--ink);
+}
+.dg-sec p { margin-top: 1rem; font-size: 1.02rem; line-height: 1.78; color: var(--ink-2); }
+.dg-sec p + p { margin-top: 0.85rem; }
+.dg-sec strong { font-weight: 600; color: var(--ink); }
+
+/* stackup picker */
+.stackpick { margin-top: 1.6rem; border: 1px solid var(--line); background: var(--paper); }
+.stackpick-tabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+.stackpick-tab {
+  flex: 1 1 auto;
+  padding: 0.78rem 0.95rem;
+  border: 0;
+  border-right: 1px solid var(--line);
+  background: none;
+  color: var(--fog);
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 180ms var(--ease), color 180ms var(--ease);
+}
+.stackpick-tab:last-child { border-right: 0; }
+.stackpick-tab:hover { background: var(--paper-2); color: var(--ink); }
+.stackpick-tab.is-active { background: var(--ink); color: var(--paper); }
+.stackpick-tab:focus-visible { outline: 2px solid var(--cobalt); outline-offset: -3px; }
+.stack-panel { display: none; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(1.2rem, 3vw, 2.4rem); padding: clamp(1.2rem, 2.4vw, 1.9rem); }
+.stack-panel.is-active { display: grid; }
+.stack-draw { display: flex; flex-direction: column; gap: 2px; justify-content: center; }
+.stk-row { display: grid; grid-template-columns: 8.2rem minmax(0, 1fr); gap: 0.8rem; align-items: center; }
+.stk-row span {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fog);
+  text-align: right;
+}
+.stk-bar {
+  height: calc(var(--h) * 1px);
+  min-height: 3px;
+  background: var(--rust);
+  transform-origin: left center;
+}
+.stk-row--fr .stk-bar { background: var(--paper-2); border: 1px solid var(--line); }
+.stk-panel-title { font-family: var(--display); font-size: 1.12rem; color: var(--ink); }
+.stack-notes { font-size: 0.94rem; line-height: 1.7; color: var(--ink-2); }
+.stack-notes .stack-total {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin-bottom: 0.5rem;
+}
+.stack-notes .brief-points { margin-top: 0.9rem; }
+.stack-panel.is-active .stk-bar { animation: stk-grow 620ms var(--ease) both; }
+.stack-panel.is-active .stk-row:nth-child(2) .stk-bar { animation-delay: 70ms; }
+.stack-panel.is-active .stk-row:nth-child(3) .stk-bar { animation-delay: 140ms; }
+.stack-panel.is-active .stk-row:nth-child(4) .stk-bar { animation-delay: 210ms; }
+.stack-panel.is-active .stk-row:nth-child(5) .stk-bar { animation-delay: 280ms; }
+.stack-panel.is-active .stk-row:nth-child(6) .stk-bar { animation-delay: 350ms; }
+.stack-panel.is-active .stk-row:nth-child(7) .stk-bar { animation-delay: 420ms; }
+@keyframes stk-grow { from { transform: scaleX(0.08); opacity: 0.3; } to { transform: scaleX(1); opacity: 1; } }
+
+/* checklist */
+.checklist { margin-top: 1.7rem; border: 1px solid var(--line); background: var(--paper-2); padding: clamp(1.1rem, 2.2vw, 1.6rem); }
+.checklist-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fog);
+}
+.checklist-head b { color: var(--ink); font-weight: 400; font-size: 0.86rem; }
+.checklist-bar { position: relative; height: 3px; background: rgba(16, 27, 50, 0.1); margin: 0.7rem 0 1rem; }
+.checklist-bar span { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--rust); transition: width 320ms var(--ease); }
+.checklist ul { list-style: none; margin: 0; padding: 0; }
+.checklist li + li { border-top: 1px solid var(--line); }
+.check { display: flex; gap: 0.85rem; align-items: flex-start; padding: 0.72rem 0; cursor: pointer; }
+.check input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.check-box {
+  flex: 0 0 auto;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-top: 0.18rem;
+  border: 1px solid var(--ink-2);
+  display: grid;
+  place-items: center;
+  transition: background 180ms var(--ease), border-color 180ms var(--ease);
+}
+.check-box::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.28rem;
+  border-left: 2px solid var(--paper);
+  border-bottom: 2px solid var(--paper);
+  transform: rotate(-45deg) scale(0);
+  transition: transform 180ms var(--ease);
+  margin-top: -0.12rem;
+}
+.check input:checked + .check-box { background: var(--rust); border-color: var(--rust); }
+.check input:checked + .check-box::after { transform: rotate(-45deg) scale(1); }
+.check input:focus-visible + .check-box { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+.check-text { font-size: 0.96rem; line-height: 1.6; color: var(--ink-2); }
+.check-text b { color: var(--ink); font-weight: 600; }
+.check input:checked ~ .check-text { color: var(--fog); }
+.check-done {
+  margin: 0;
+  padding: 0;
+  max-height: 0;
+  overflow: hidden;
+  border-top: 1px dashed transparent;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rust);
+  opacity: 0;
+  transition: opacity 260ms var(--ease), max-height 300ms var(--ease), margin 300ms var(--ease), padding 300ms var(--ease);
+}
+.checklist.is-complete .check-done {
+  max-height: 6rem;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top-color: var(--line);
+  opacity: 1;
+}
+
+/* guide table + closing */
+.dg-table { margin-top: 1.5rem; overflow-x: auto; }
+.dg-table th, .dg-table td { padding-right: 1.4rem; }
+.dg-table th:last-child, .dg-table td:last-child { padding-right: 0; }
+.dg-table .ledger-table td:first-child { font-family: var(--mono); white-space: nowrap; }
+.dg-end {
+  margin-top: clamp(2.4rem, 4vw, 3.4rem);
+  padding: clamp(1.3rem, 3vw, 2rem);
+  background: var(--paper-2);
+  border-left: 3px solid var(--rust);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.dg-end p { margin: 0; font-size: 1.02rem; line-height: 1.6; color: var(--ink-2); max-width: 34rem; }
+
+/* ================= Day-4: blog ================= */
+.post-list { list-style: none; margin: 1.6rem 0 0; padding: 0; }
+.post-item { border-top: 1px solid var(--line); }
+.post-item:last-child { border-bottom: 1px solid var(--line); }
+.post-link {
+  display: grid;
+  grid-template-columns: 6.4rem minmax(0, 1fr) 15rem;
+  gap: clamp(1.2rem, 3vw, 2.6rem);
+  align-items: center;
+  padding: clamp(1.4rem, 3vw, 2.2rem) 0;
+  color: inherit;
+}
+.post-date {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: var(--fog);
+  line-height: 1.5;
+}
+.post-date strong { display: block; font-size: 1.5rem; font-weight: 400; letter-spacing: 0; color: var(--ink); font-family: var(--display); }
+.post-tag {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rust);
+}
+.post-title {
+  margin: 0.4rem 0 0.5rem;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 2.6vw, 2.05rem);
+  line-height: 1.15;
+  color: var(--ink);
+  transition: color 200ms var(--ease);
+}
+.post-sum { font-size: 0.98rem; line-height: 1.65; color: var(--fog); max-width: 38rem; }
+.post-more {
+  display: inline-flex;
+  gap: 0.4rem;
+  margin-top: 0.8rem;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.post-more svg { width: 0.85rem; transition: transform 200ms var(--ease); }
+.post-thumb { position: relative; aspect-ratio: 16 / 11; background: var(--paper-2); border: 1px solid var(--line); overflow: hidden; }
+.post-thumb svg { display: block; width: 100%; height: 100%; transition: transform 500ms var(--ease); }
+.post-link:hover .post-title { color: var(--rust); }
+.post-link:hover .post-more svg { transform: translateX(4px); }
+.post-link:hover .post-thumb svg { transform: scale(1.05); }
+.post-link:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 6px; }
+
+/* article pages */
+.read-bar {
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--rust);
+  transform: scaleX(0);
+  transform-origin: left center;
+  z-index: 40;
+  pointer-events: none;
+}
+.post-hero { padding: clamp(2.2rem, 5vw, 3.6rem) 0 clamp(1.4rem, 3vw, 2.2rem); }
+.post-crumb {
+  display: flex;
+  gap: 0.6rem;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fog);
+}
+.post-crumb a { color: var(--rust); }
+.post-h1 {
+  margin: 1rem 0 1.1rem;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  max-width: 22ch;
+}
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fog);
+  max-width: 47rem;
+}
+.post-meta span + span::before { content: "·"; margin-right: 1rem; color: var(--line); }
+.post-body { max-width: 42rem; padding-bottom: clamp(2rem, 4vw, 3rem); }
+.post-body > p { margin-top: 1.1rem; font-size: 1.04rem; line-height: 1.82; color: var(--ink-2); }
+.post-lede { font-size: clamp(1.1rem, 1.7vw, 1.24rem) !important; line-height: 1.65 !important; color: var(--ink) !important; }
+.post-lede::first-letter {
+  float: left;
+  font-family: var(--display);
+  font-size: 3.4rem;
+  line-height: 0.86;
+  padding: 0.18rem 0.55rem 0 0;
+  color: var(--rust);
+}
+.post-body h2 {
+  margin: 2.2rem 0 0.2rem;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+  line-height: 1.25;
+  color: var(--ink);
+}
+.post-quote {
+  margin: 1.8rem 0 0;
+  padding: 0.2rem 0 0.2rem 1.3rem;
+  border-left: 3px solid var(--rust);
+  font-family: var(--display);
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  line-height: 1.45;
+  color: var(--ink);
+}
+.post-quote cite {
+  display: block;
+  margin-top: 0.7rem;
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  font-style: normal;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fog);
+}
+.post-fig { margin: 1.9rem 0 0; }
+.post-fig-frame { border: 1px solid var(--line); background: var(--paper-2); padding: clamp(0.9rem, 2vw, 1.5rem); }
+.post-fig svg { display: block; width: 100%; height: auto; }
+.post-fig figcaption {
+  margin-top: 0.65rem;
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: var(--fog);
+}
+.post-fig figcaption span { color: var(--rust); }
+.post-end {
+  margin-top: 2.4rem;
+  padding: 1.4rem 1.5rem;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.post-end p { margin: 0; font-size: 0.98rem; line-height: 1.6; color: var(--ink-2); }
+.post-next {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.post-next a { color: var(--ink); }
+.post-next a:hover { color: var(--rust); }
+
+@media (max-width: 1100px) {
+  .dg-grid { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; max-width: 46rem; }
+  .dg-rail { position: static; }
+  .dg-rail ol { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .dg-rail li { border: 1px solid var(--line); }
+  .dg-rail a { padding: 0.45rem 0.7rem; font-size: 0.78rem; border-left: 0; }
+  .dg-rail a span { display: none; }
+  .dg-rail a.is-current { background: var(--ink); color: var(--paper); }
+  .dg-rail-foot { display: none; }
+  .dg-article { max-width: none; }
+  .dg-table table { min-width: 32rem; }
+}
+@media (max-width: 860px) {
+  .stack-panel.is-active { grid-template-columns: minmax(0, 1fr); }
+  .stk-row { grid-template-columns: 7rem minmax(0, 1fr); }
+  .post-link { grid-template-columns: 5rem minmax(0, 1fr); }
+  .post-thumb { grid-column: 1 / -1; order: 3; max-width: 22rem; }
+}
+@media (max-width: 560px) {
+  .stackpick-tabs { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .stackpick-tab { border-right: 0; border-bottom: 1px solid var(--line); text-align: left; }
+  .post-link { grid-template-columns: minmax(0, 1fr); gap: 0.7rem; }
+  .post-date { display: flex; gap: 0.5rem; align-items: baseline; }
+  .post-date strong { font-size: 1.1rem; }
+  .post-thumb { max-width: 100%; }
+  .post-h1 { max-width: none; }
+  .post-end { flex-direction: column; align-items: flex-start; }
+}
+
+
+/* --- day-4 refinements: links, reading column, figure contrast --- */
+.post-link,
+.post-link:hover,
+.post-link:focus { text-decoration: none; color: inherit; }
+.post-link .post-title,
+.post-link .post-sum,
+.post-link .post-more,
+.post-link .post-tag,
+.post-link .post-date { text-decoration: none; }
+.post-hero-inner { max-width: 48rem; margin-inline: auto; }
+.post-hero-inner .post-meta { max-width: 44rem; }
+.post-body { margin-inline: auto; max-width: 44rem; }
+.post-next a { text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 180ms var(--ease), color 180ms var(--ease); }
+.post-next a:hover { border-bottom-color: var(--rust); }
+.post-fig-frame svg { max-width: 100%; }
+@media (max-width: 760px) {
+  .post-body, .post-hero-inner { max-width: none; }
+  .post-body > p, .post-lede { font-size: 1rem; }
+}
+
+/* day-4 refinements 3 */
+.stackpick-tab { justify-content: center; text-align: center; }
+
 </style>
 
   <script>
@@ -3735,6 +4230,8 @@ html.anim-on .board-fig.is-in .fig-lab {
           <li><a class="nav-link" href="index.html#view-capabilities">Capabilities</a></li>
           <li><a class="nav-link" href="index.html#view-factory">Factory</a></li>
           <li><a class="nav-link" href="industries.html">Industries</a></li>
+          <li><a class="nav-link" href="design-guides.html">Guides</a></li>
+          <li><a class="nav-link" href="blog.html">Blog</a></li>
           <li><a class="nav-link" href="faq.html">FAQ</a></li>
           <li><a class="nav-link" href="how-it-works.html">How it works</a></li>
           <li><a class="nav-link" href="shipping.html">Shipping</a></li>
@@ -3946,6 +4443,8 @@ html.anim-on .board-fig.is-in .fig-lab {
           <ul class="footer-list">
             <li><a href="index.html">Home</a></li>
             <li><a href="industries.html">Industries</a></li>
+            <li><a href="design-guides.html">Guides</a></li>
+            <li><a href="blog.html">Blog</a></li>
             <li><a href="faq.html">FAQ</a></li>
             <li><a href="how-it-works.html">How it works</a></li>
             <li><a href="shipping.html">Shipping</a></li>
@@ -5186,6 +5685,289 @@ Object.assign(window.JLUMI_I18N.es, {
 
   </script>
   <script>
+(function () {
+  var zh = {
+    /* ---------- nav / footer ---------- */
+    "Guides": "选型指南",
+    "Blog": "博客",
+
+    /* ---------- design guides page ---------- */
+    "Field notes": "一线笔记",
+    "Design Guides": "选型指南",
+    "Four layers, one decision, and about sixty details that follow it. How we settle a stackup before a single panel is made — written for the person who has to sign the drawing.": "四层板，一个决定，后面跟着大约六十个细节。我们在一张板投产之前怎么把叠层定下来——写给那个要在图纸上签字的人。",
+    "Read the guide": "读这篇指南",
+    "In this guide": "本篇目录",
+    "5 parts": "5 节",
+    "Start with the constraint": "先看约束，不看层数",
+    "Three stackups we quote": "我们每周报的三套叠层",
+    "Five numbers before a price": "报价前要的五个数字",
+    "When four becomes six": "什么时候该上六层",
+    "Where prototypes fail first": "样板最先死在哪里",
+    "Reading time": "阅读时间",
+    "Guide 01 · Stackup": "指南 01 · 叠层",
+    "The four-layer stackup, decided in ten minutes": "十分钟定下四层板叠层",
+    "Most four-layer boards are chosen by counting nets. The boards that come back for a second run are chosen by three numbers that have nothing to do with the schematic.": "大多数四层板是靠数网络数选出来的。能回去下第二单的板子，靠的是三个跟原理图没关系的数字。",
+    "By the process desk": "工艺组 撰",
+    "6 min read": "阅读 6 分钟",
+    "4 min read": "阅读 4 分钟",
+    "3 min read": "阅读 3 分钟",
+    "Start with the constraint, not the layer count": "先看约束，不看层数",
+    "A layer count is an answer, not a starting point. Before anyone draws a stackup, three things are already fixed: the space inside the enclosure, the heat the board has to live with, and the finest pitch that has to be routed out. Everything else follows from those three.": "层数是一个答案，不是出发点。在有人画叠层之前，有三件事已经定死了：壳子里的空间、板子要承受的热、还有必须引出的最细间距。别的都从这三条推出来。",
+    "A 1.0 mm wearable with a 0.4 mm BGA cannot use the same build as a 2.0 mm power board bolted to a DIN rail, even though both are called four-layer. If the enclosure allows 1.6 mm and the pitch is 0.5 mm or coarser, the decision is already made — and confirming it takes ten minutes, not a week of simulation.": "一块带 0.4 mm BGA 的 1.0 mm 可穿戴板，和一个用螺丝锁在导轨上的 2.0 mm 电源板，不可能用同一套做法，哪怕都叫四层板。如果壳子允许 1.6 mm、间距是 0.5 mm 或更粗，答案其实已经定了——确认它只要十分钟，不需要一周的仿真。",
+    "The three four-layer stackups we quote every week": "我们每周都在报的三套四层叠层",
+    "These are not the only four-layer builds in the world. They are the three we keep laminate in stock for, so they are the three that leave on the date we promise. Switch between them and look at what each one buys.": "这不是世界上仅有的三种四层做法。它们是我们常备板材的三套，所以也是能在承诺日期出货的三套。切换看看每一套到底换来什么。",
+    "A · Signal / GND / PWR / Signal": "A · 信号 / 地 / 电源 / 信号",
+    "B · Signal / GND / GND / Signal": "B · 信号 / 地 / 地 / 信号",
+    "C · Heavy copper": "C · 厚铜",
+    "Signal · 1 oz": "信号 · 1 oz",
+    "Ground · 1 oz": "地 · 1 oz",
+    "Power · 1 oz": "电源 · 1 oz",
+    "Power · 2 oz": "电源 · 2 oz",
+    "Ground · 2 oz": "地 · 2 oz",
+    "0.20 mm core": "0.20 mm 芯板",
+    "0.10 mm core": "0.10 mm 芯板",
+    "0.40 mm core": "0.40 mm 芯板",
+    "0.10 mm prepreg ×2": "0.10 mm 半固化片 ×2",
+    "0.10 mm prepreg": "0.10 mm 半固化片",
+    "1.6 mm finished · 4 layers · 1 oz": "成品 1.6 mm · 4 层 · 1 oz",
+    "1.0 mm finished · 4 layers · 1 oz": "成品 1.0 mm · 4 层 · 1 oz",
+    "2.0 mm finished · 4 layers · 2 oz inner": "成品 2.0 mm · 4 层 · 内层 2 oz",
+    "One solid ground on layer 2, one power plane on layer 3": "第 2 层一整片地，第 3 层一整片电源",
+    "50 Ω on the outer layers at a 0.18 mm trace width": "外层 50 Ω 对应 0.18 mm 线宽",
+    "The cheapest four-layer build we run, and the fastest": "我们最便宜、也最快的四层做法",
+    "Two ground planes, nothing split under an RF trace": "两片地，射频线下方的地不会被切开",
+    "0.10 mm dielectric puts 50 Ω at a 0.19 mm trace width": "0.10 mm 介质下，50 Ω 对应 0.19 mm 线宽",
+    "For antennas, radios and precision analog front ends": "给天线、射频和精密模拟前端用",
+    "Power and return planes at 2 oz, sized for 20 A rails": "电源与回流面用 2 oz，按 20 A 电流设计",
+    "Heat spreads sideways through the copper, not into the enclosure": "热量沿着铜横向散开，而不是灌进壳子里",
+    "The build most control cabinets end up with": "大多数控制柜最后用的就是这一套",
+    "Five numbers we need before we price it": "报价之前我们要的五个数字",
+    "A quotation without these five is a guess, and guesses come back with a revision two days later. Tick them off as you collect them — the bar fills as the drawing becomes buildable.": "缺了这五个，报价就是猜；猜出来的价格，两天后一定跟着一版改图回来。收到一项就勾一项——进度条会随着图纸变得可生产而填满。",
+    "Before you ask for a price": "在你要价格之前",
+    "Quantity.": "数量。",
+    "10, 100 or 5,000 changes the panel, not the price list.": "10 片、100 片还是 5,000 片，变的是拼板方式，不是价目表。",
+    "Finished thickness.": "成品厚度。",
+    "1.0 mm and 1.6 mm are different stacks, not a tolerance.": "1.0 mm 和 1.6 mm 是两套叠层，不是一个公差。",
+    "Copper weight.": "铜厚。",
+    "1 oz or 2 oz decides the etching, the etch compensation and the price.": "1 oz 还是 2 oz，决定蚀刻方式、补偿量和价格。",
+    "Surface finish.": "表面处理。",
+    "ENIG, OSP or immersion silver. Lead-free changes the whole line.": "沉金、OSP 还是沉银。无铅会改动整条线。",
+    "The date.": "日期。",
+    "The day the boards have to be at your dock, not the day you send the file.": "板子必须到你仓库的那一天，不是你把文件发出去的那一天。",
+    "That is everything we ask for. Send the file and the stackup comes back with the price.": "我们要的就是这些。文件发过来，叠层和价格一起回给你。",
+    "Six layers is not more room. It is a second reference plane, and you only pay for it when a signal actually needs one. Three conditions are worth the step:": "六层不是「空间更大」，是多一个参考平面。只有真有信号需要它的时候，这笔钱才值得花。三种情况值得往上走：",
+    "Layers": "层数",
+    "What it buys you": "换来什么",
+    "Cost vs four": "相对四层的成本",
+    "Lead time": "交期",
+    "One clean reference, two routing layers": "一个干净的参考面，两层走线",
+    "A second ground between two signal layers": "两层信号之间多一片地",
+    "+18 to 25 %": "+18 至 25 %",
+    "5–7 days": "5–7 天",
+    "3–5 days": "3–5 天",
+    "Two impedance families, HDI on the outside": "两套阻抗、外层做 HDI",
+    "+35 to 45 %": "+35 至 45 %",
+    "7–9 days": "7–9 天",
+    "If none of those conditions is true, staying at four layers is the cheaper and faster answer — and we will say so on the quotation instead of quietly pricing six.": "三条都不成立，就留在四层，更便宜也更快——我们会在报价单上直接这么写，而不是悄悄按六层报价。",
+    "Where prototypes fail first": "样板最先死在哪里",
+    "Three things account for most of the re-spins we see, and none of them is the schematic. All three are decided at the drawing stage, and none of them shows up in a simulation.": "我们见到的返工，大多来自三件事，没有一件是原理图的问题。三件都在画图阶段就定了，三件在仿真里都看不出来。",
+    "0.1 mm solder mask slivers between pads — they lift, bridge, or fail the first inspection": "焊盘之间 0.1 mm 的阻焊细条——会翘、会连锡，或者在首检就被判掉",
+    "0.2 mm vias with a 0.05 mm annular ring — the drill wanders and the ring opens": "0.2 mm 孔配 0.05 mm 环宽——钻头会偏，环会破",
+    "Panelisation without a 5 mm rail — the machine cannot grip the panel, so the first article is scrap": "拼板不留 5 mm 工艺边——机器夹不住，第一片就是废板",
+    "That is the whole decision: three constraints, three stackups, five numbers. Everything after that is execution.": "整套决定就这些：三个约束、三套叠层、五个数字。剩下的都是执行。",
+    "Send inquiry": "发送询盘",
+    "Keep reading": "接着读",
+    "Two more notes from the floor.": "还有两篇来自车间的笔记。",
+    "Open the blog": "打开博客",
+
+    /* ---------- blog index ---------- */
+    "Notebook": "车间笔记",
+    "Notes from the shop floor: what a cross-section shows, why a pitch decision comes back to haunt a design, and what we learn from the boards that fail. Written by the people who run the line.": "车间里的笔记：切片到底能看出什么，一个间距决定为什么会回头找上设计，以及从报废板上学到的东西。写这些的人就在线上干活。",
+    "Or start with the guide": "或者先看选型指南",
+    "Latest": "最新",
+    "2 posts": "2 篇",
+    "Quality": "品质",
+    "Why we cross-section the first article, not the last": "为什么我们切第一片，不切最后一片",
+    "One cut through one board at the start of a run says more than a hundred inspections at the end — and it costs the customer nothing.": "一批板开头切一片，比结尾检一百片说明的问题更多——而且不额外收客户一分钱。",
+    "The 0.4 mm pitch question every wearable team asks": "每个可穿戴团队都会问的 0.4 mm 间距问题",
+    "Almost every earbud or watch programme arrives with the same three questions about a 0.4 mm BGA. Here are the answers, with the numbers we actually hold.": "几乎每个耳机或手表项目，都会带着同样三个关于 0.4 mm BGA 的问题来。这里给出答案，用我们手上真实的数字。",
+    "Read · 4 min": "阅读 · 4 分钟",
+    "Read · 3 min": "阅读 · 3 分钟",
+    "Ask us anything": "有问题就问",
+    "A question you cannot find here? Send it.": "这里没有你想问的？直接发过来。",
+
+    /* ---------- post: cross-section ---------- */
+    "Every lot we run gets cut open once. It happens at the start, on the first board off the line, and it is the cheapest inspection in the building.": "我们每一批板都要切开一次。就在开头，切线上下来第一片，这是整个厂里最便宜的一次检验。",
+    "A cross-section is a 25 µm slice through a plated hole, mounted in resin and polished until the copper reads clean under a microscope. It shows barrel plating thickness, resin smear, voids under a thermal pad, and whether the laminate actually laminated. None of that is visible from the outside, and none of it is caught by an electrical test.": "切片就是从一个镀通孔上取 25 µm 的一刀，灌树脂、抛光，直到显微镜下铜层清清楚楚。它能看到孔壁镀层厚度、树脂沾污、散热焊盘下面的空洞，以及板材到底压合好没有。这些从外面一样都看不出来，电测也一项都测不到。",
+    "Why the first board, and not the last": "为什么是第一片，不是最后一片",
+    "Statistically, the last board of a lot is the more representative one. Practically, it is useless: by the time the last panel reaches inspection, three hundred boards have been built on the same setup. If the etch bath is running hot or the press cycle drifted, you find out after the money is spent.": "从统计上讲，最后一片更能代表整批。但从实用上讲，它没用：最后一张拼板走到检验的时候，三百片板已经在同一套参数下做完了。蚀刻槽温度高了，或者压合曲线漂了，你是在钱花完之后才知道的。",
+    "The first article is the only board whose answer can still change the run. If the barrel measures 20 µm instead of 25, we adjust plating before panel two — not after the shipment is on a plane.": "第一片是唯一一片，它的答案还来得及改变这一批。孔壁量出来 20 µm 而不是 25 µm，我们就在第二张板之前调电镀——而不是等货上了飞机。",
+    "A cross-section is not a certificate. It is a control knob.": "切片不是一张证书，是一个旋钮。",
+    "Process desk, Shenzhen": "深圳 · 工艺组",
+    "One panel off the first lot. The dashed ring marks the board that gets cut; the hatched strip at the edge is the coupon we keep with the lot number.": "首批下来的一张拼板。虚线圈住的那片就是要切的；边上打斜线的条子是随批号一起留存的测试条。",
+    "What the cut actually shows": "这一刀到底看什么",
+    "Three numbers come off the slide: plating inside the barrel, annular ring after etch, and dielectric thickness between the planes. On a 1.6 mm four-layer board the first two decide whether the via survives thermal cycling, and the third decides whether the impedance you simulated is the impedance you shipped.": "从切片上读三个数：孔内镀层、蚀刻后的环宽、层间介质厚度。1.6 mm 四层板上，前两个决定这个孔能不能扛住冷热循环，第三个决定你仿真的阻抗是不是你发出去的阻抗。",
+    "We photograph the slide, file it under the lot number, and send it with the shipment if the customer asks. It is not a marketing document. It is the record of what was in the tank that morning.": "我们把切片拍照，按批号归档，客户要的话随货一起发。它不是宣传资料，是那天早上槽里到底是什么的记录。",
+    "If your current supplier cannot show you a cross-section from your own lot, that is worth one question.": "现在的供应商拿不出你自己那批的切片，这个问题值得问一次。",
+    "← All posts": "← 全部文章",
+    "Next: the 0.4 mm pitch question →": "下一篇：0.4 mm 间距的问题 →",
+    "Previous: why we cut the first board →": "上一篇：为什么切第一片 →",
+
+    /* ---------- post: pitch ---------- */
+    "Almost every earbud or watch programme arrives with the same three questions. They are asked in the same order, and the answers have not changed in three years.": "几乎每个耳机或手表项目来的时候，问的都是那三个问题。连顺序都一样，答案三年没变过。",
+    "The part is usually a 0.4 mm pitch BGA, sometimes 0.35 mm, sitting on a board that has to be 0.8 mm thick and survive a drop test onto concrete. The questions are about routing, about vias, and about whether the design is buildable at all at that quantity.": "器件通常是 0.4 mm 间距的 BGA，偶尔 0.35 mm，装在一块必须 0.8 mm 厚、还要摔得起水泥地的板上。问题无非三个：怎么走线、用什么孔、这个数量到底做不做得出来。",
+    "One: can you route out from 0.4 mm?": "一：0.4 mm 能引出线吗？",
+    "Yes, with 0.1 mm tracks and 0.075 mm clearance, and only if the pad is not over-sized. A 0.4 mm pitch leaves 0.2 mm between pads; two tracks and two gaps need 0.35 mm, which is why the escape usually drops to an inner layer within 2.5 mm of the pad field.": "能，用 0.1 mm 线宽、0.075 mm 间距，前提是焊盘没有放大。0.4 mm 间距两个焊盘之间只有 0.2 mm；两根线加两个间隙要 0.35 mm，所以出线一般在离焊盘区 2.5 mm 内就下到内层。",
+    "Two: what via do I have to use?": "二：必须用什么孔？",
+    "Laser-drilled blind vias from 0.10 mm, stacked or staggered. Mechanical drills stop being reliable below 0.2 mm at this aspect ratio, and a 0.15 mm mechanical via through 0.8 mm is where the breakage starts — the drill wanders before the bit snaps.": "0.10 mm 起的激光盲孔，叠孔或错孔都行。这个厚径比下，机械钻孔到 0.2 mm 以下就开始不可靠；0.15 mm 机械孔打穿 0.8 mm，断钻就是从那里开始的——钻头先是偏，然后才断。",
+    "Pads at 0.65, 0.50 and 0.40 mm pitch, drawn to the same scale. The bottom row is what a modern earbud looks like at the bond pads.": "0.65、0.50、0.40 mm 间距的焊盘，同一比例画出来。最下面一行，就是现在耳机板上焊盘的样子。",
+    "Three: is it buildable at my quantity?": "三：我这个数量做得出来吗？",
+    "At 500 pieces, yes, on a standard HDI line with one lamination cycle. At 50 pieces it is still yes, but the setup is the cost, not the boards. That is why we quote prototypes as a fixed engineering charge and repeat orders against the same stackup — the second order should not pay for the first one's learning.": "500 片，能，标准 HDI 线走一次压合就行。50 片，也能，但成本在开机调试，不在板子本身。所以我们把样板按固定工程费报，返单沿用同一套叠层——第二单不该为第一单的摸索付钱。",
+    "Send the Gerber and the panel drawing. You get the stackup, the via type and a date — usually the same day.": "把 Gerber 和拼板图发来。叠层、孔型和交期一起给你——通常当天。"
+  };
+
+  var es = {
+    "Guides": "Guías",
+    "Blog": "Blog",
+
+    "Field notes": "Notas de taller",
+    "Design Guides": "Guías de diseño",
+    "Four layers, one decision, and about sixty details that follow it. How we settle a stackup before a single panel is made — written for the person who has to sign the drawing.": "Cuatro capas, una decisión y unos sesenta detalles que vienen detrás. Así fijamos el stackup antes de fabricar un solo panel: escrito para quien firma el plano.",
+    "Read the guide": "Leer la guía",
+    "In this guide": "En esta guía",
+    "5 parts": "5 partes",
+    "Start with the constraint": "Empieza por la restricción",
+    "Three stackups we quote": "Tres stackups que cotizamos",
+    "Five numbers before a price": "Cinco datos antes del precio",
+    "When four becomes six": "Cuándo pasar a seis",
+    "Where prototypes fail first": "Dónde falla primero el prototipo",
+    "Reading time": "Tiempo de lectura",
+    "Guide 01 · Stackup": "Guía 01 · Stackup",
+    "The four-layer stackup, decided in ten minutes": "El stackup de cuatro capas, decidido en diez minutos",
+    "Most four-layer boards are chosen by counting nets. The boards that come back for a second run are chosen by three numbers that have nothing to do with the schematic.": "Casi todas las placas de cuatro capas se eligen contando nets. Las que vuelven para una segunda tirada se eligen con tres números que no tienen nada que ver con el esquema.",
+    "By the process desk": "Por el equipo de proceso",
+    "6 min read": "6 min de lectura",
+    "4 min read": "4 min de lectura",
+    "3 min read": "3 min de lectura",
+    "Start with the constraint, not the layer count": "Empieza por la restricción, no por el número de capas",
+    "A layer count is an answer, not a starting point. Before anyone draws a stackup, three things are already fixed: the space inside the enclosure, the heat the board has to live with, and the finest pitch that has to be routed out. Everything else follows from those three.": "El número de capas es una respuesta, no un punto de partida. Antes de dibujar el stackup ya hay tres cosas fijas: el espacio dentro de la carcasa, el calor que tiene que aguantar la placa y el paso más fino que hay que rutear. Todo lo demás sale de ahí.",
+    "A 1.0 mm wearable with a 0.4 mm BGA cannot use the same build as a 2.0 mm power board bolted to a DIN rail, even though both are called four-layer. If the enclosure allows 1.6 mm and the pitch is 0.5 mm or coarser, the decision is already made — and confirming it takes ten minutes, not a week of simulation.": "Un wearable de 1,0 mm con un BGA de 0,4 mm no puede usar la misma construcción que una placa de potencia de 2,0 mm atornillada a un riel DIN, aunque las dos se llamen de cuatro capas. Si la carcasa admite 1,6 mm y el paso es de 0,5 mm o mayor, la decisión ya está tomada: confirmarla lleva diez minutos, no una semana de simulación.",
+    "The three four-layer stackups we quote every week": "Los tres stackups de cuatro capas que cotizamos cada semana",
+    "These are not the only four-layer builds in the world. They are the three we keep laminate in stock for, so they are the three that leave on the date we promise. Switch between them and look at what each one buys.": "No son las únicas construcciones de cuatro capas del mundo. Son las tres para las que tenemos laminado en stock, así que son las tres que salen en la fecha prometida. Cámbialas y mira qué compra cada una.",
+    "A · Signal / GND / PWR / Signal": "A · Señal / GND / PWR / Señal",
+    "B · Signal / GND / GND / Signal": "B · Señal / GND / GND / Señal",
+    "C · Heavy copper": "C · Cobre pesado",
+    "Signal · 1 oz": "Señal · 1 oz",
+    "Ground · 1 oz": "Plano de masa · 1 oz",
+    "Power · 1 oz": "Potencia · 1 oz",
+    "Power · 2 oz": "Potencia · 2 oz",
+    "Ground · 2 oz": "Masa · 2 oz",
+    "0.20 mm core": "Núcleo 0,20 mm",
+    "0.10 mm core": "Núcleo 0,10 mm",
+    "0.40 mm core": "Núcleo 0,40 mm",
+    "0.10 mm prepreg ×2": "Prepreg 0,10 mm ×2",
+    "0.10 mm prepreg": "Prepreg 0,10 mm",
+    "1.6 mm finished · 4 layers · 1 oz": "1,6 mm final · 4 capas · 1 oz",
+    "1.0 mm finished · 4 layers · 1 oz": "1,0 mm final · 4 capas · 1 oz",
+    "2.0 mm finished · 4 layers · 2 oz inner": "2,0 mm final · 4 capas · 2 oz interno",
+    "One solid ground on layer 2, one power plane on layer 3": "Una masa sólida en la capa 2, un plano de potencia en la 3",
+    "50 Ω on the outer layers at a 0.18 mm trace width": "50 Ω en las capas externas con pista de 0,18 mm",
+    "The cheapest four-layer build we run, and the fastest": "La construcción de cuatro capas más barata y más rápida que hacemos",
+    "Two ground planes, nothing split under an RF trace": "Dos planos de masa, nada cortado bajo una pista de RF",
+    "0.10 mm dielectric puts 50 Ω at a 0.19 mm trace width": "Con dieléctrico de 0,10 mm, 50 Ω son 0,19 mm de pista",
+    "For antennas, radios and precision analog front ends": "Para antenas, radios y front ends analógicos de precisión",
+    "Power and return planes at 2 oz, sized for 20 A rails": "Planos de potencia y retorno a 2 oz, calculados para 20 A",
+    "Heat spreads sideways through the copper, not into the enclosure": "El calor se reparte por el cobre, no dentro de la carcasa",
+    "The build most control cabinets end up with": "La construcción con la que acaban casi todos los armarios de control",
+    "Five numbers we need before we price it": "Los cinco datos que necesitamos antes de cotizar",
+    "A quotation without these five is a guess, and guesses come back with a revision two days later. Tick them off as you collect them — the bar fills as the drawing becomes buildable.": "Una cotización sin estos cinco datos es una apuesta, y las apuestas vuelven como revisión dos días después. Márcalos según los consigas: la barra se llena cuando el plano se vuelve fabricable.",
+    "Before you ask for a price": "Antes de pedir precio",
+    "Quantity.": "Cantidad.",
+    "10, 100 or 5,000 changes the panel, not the price list.": "10, 100 o 5.000 cambia el panel, no la lista de precios.",
+    "Finished thickness.": "Espesor final.",
+    "1.0 mm and 1.6 mm are different stacks, not a tolerance.": "1,0 mm y 1,6 mm son stacks distintos, no una tolerancia.",
+    "Copper weight.": "Peso de cobre.",
+    "1 oz or 2 oz decides the etching, the etch compensation and the price.": "1 oz o 2 oz decide el grabado, la compensación y el precio.",
+    "Surface finish.": "Acabado superficial.",
+    "ENIG, OSP or immersion silver. Lead-free changes the whole line.": "ENIG, OSP o plata por inmersión. Sin plomo cambia toda la línea.",
+    "The date.": "La fecha.",
+    "The day the boards have to be at your dock, not the day you send the file.": "El día que las placas deben estar en tu muelle, no el día que envías el archivo.",
+    "That is everything we ask for. Send the file and the stackup comes back with the price.": "Eso es todo lo que pedimos. Manda el archivo y el stackup vuelve con el precio.",
+    "Six layers is not more room. It is a second reference plane, and you only pay for it when a signal actually needs one. Three conditions are worth the step:": "Seis capas no es más espacio: es un segundo plano de referencia, y solo se paga cuando una señal de verdad lo necesita. Tres condiciones justifican el salto:",
+    "Layers": "Capas",
+    "What it buys you": "Qué te da",
+    "Cost vs four": "Coste frente a cuatro",
+    "Lead time": "Plazo",
+    "One clean reference, two routing layers": "Una referencia limpia, dos capas de ruteo",
+    "A second ground between two signal layers": "Otra masa entre dos capas de señal",
+    "+18 to 25 %": "+18 a 25 %",
+    "5–7 days": "5–7 días",
+    "3–5 days": "3–5 días",
+    "Two impedance families, HDI on the outside": "Dos familias de impedancia, HDI por fuera",
+    "+35 to 45 %": "+35 a 45 %",
+    "7–9 days": "7–9 días",
+    "If none of those conditions is true, staying at four layers is the cheaper and faster answer — and we will say so on the quotation instead of quietly pricing six.": "Si no se cumple ninguna, quedarse en cuatro capas es más barato y más rápido, y lo diremos en la cotización en vez de cotizar seis sin avisar.",
+    "Where prototypes fail first": "Dónde falla primero el prototipo",
+    "Three things account for most of the re-spins we see, and none of them is the schematic. All three are decided at the drawing stage, and none of them shows up in a simulation.": "Tres cosas explican casi todas las repeticiones que vemos, y ninguna es el esquema. Las tres se deciden al dibujar y ninguna aparece en simulación.",
+    "0.1 mm solder mask slivers between pads — they lift, bridge, or fail the first inspection": "Filos de máscara de 0,1 mm entre pads: se levantan, puentean o fallan la primera inspección",
+    "0.2 mm vias with a 0.05 mm annular ring — the drill wanders and the ring opens": "Vías de 0,2 mm con anillo de 0,05 mm: la broca se desvía y el anillo se abre",
+    "Panelisation without a 5 mm rail — the machine cannot grip the panel, so the first article is scrap": "Panelizado sin rail de 5 mm: la máquina no agarra el panel y la primera pieza es chatarra",
+    "That is the whole decision: three constraints, three stackups, five numbers. Everything after that is execution.": "Esa es toda la decisión: tres restricciones, tres stackups, cinco números. Lo demás es ejecución.",
+    "Send inquiry": "Enviar consulta",
+    "Keep reading": "Sigue leyendo",
+    "Two more notes from the floor.": "Dos notas más desde el taller.",
+    "Open the blog": "Abrir el blog",
+
+    "Notebook": "Cuaderno",
+    "Notes from the shop floor: what a cross-section shows, why a pitch decision comes back to haunt a design, and what we learn from the boards that fail. Written by the people who run the line.": "Notas desde el taller: qué muestra un corte, por qué una decisión de paso vuelve a perseguir el diseño y qué aprendemos de las placas que fallan. Escrito por quien está en la línea.",
+    "Or start with the guide": "O empieza por la guía",
+    "Latest": "Lo último",
+    "2 posts": "2 entradas",
+    "Quality": "Calidad",
+    "Why we cross-section the first article, not the last": "Por qué cortamos la primera pieza y no la última",
+    "One cut through one board at the start of a run says more than a hundred inspections at the end — and it costs the customer nothing.": "Un corte en una placa al empezar la tirada dice más que cien inspecciones al final, y no le cuesta nada al cliente.",
+    "The 0.4 mm pitch question every wearable team asks": "La pregunta del paso de 0,4 mm que hace todo equipo wearable",
+    "Almost every earbud or watch programme arrives with the same three questions about a 0.4 mm BGA. Here are the answers, with the numbers we actually hold.": "Casi todo programa de auricular o reloj llega con las mismas tres preguntas sobre un BGA de 0,4 mm. Aquí van las respuestas, con los números que de verdad manejamos.",
+    "Read · 4 min": "Leer · 4 min",
+    "Read · 3 min": "Leer · 3 min",
+    "Ask us anything": "Pregúntanos",
+    "A question you cannot find here? Send it.": "¿No encuentras tu pregunta aquí? Mándala.",
+
+    "Every lot we run gets cut open once. It happens at the start, on the first board off the line, and it is the cheapest inspection in the building.": "Cada lote que hacemos se abre una vez. Ocurre al principio, con la primera placa que sale de la línea, y es la inspección más barata del edificio.",
+    "A cross-section is a 25 µm slice through a plated hole, mounted in resin and polished until the copper reads clean under a microscope. It shows barrel plating thickness, resin smear, voids under a thermal pad, and whether the laminate actually laminated. None of that is visible from the outside, and none of it is caught by an electrical test.": "Un corte es una lámina de 25 µm de un agujero metalizado, encapsulada en resina y pulida hasta que el cobre se lee limpio al microscopio. Muestra el espesor del cobreado en el barril, la rebaba de resina, los huecos bajo un pad térmico y si el laminado se laminó de verdad. Nada de eso se ve desde fuera y nada lo detecta un test eléctrico.",
+    "Why the first board, and not the last": "Por qué la primera placa y no la última",
+    "Statistically, the last board of a lot is the more representative one. Practically, it is useless: by the time the last panel reaches inspection, three hundred boards have been built on the same setup. If the etch bath is running hot or the press cycle drifted, you find out after the money is spent.": "Estadísticamente, la última placa representa mejor el lote. En la práctica no sirve: cuando el último panel llega a inspección, ya se hicieron trescientas placas con el mismo ajuste. Si el baño de grabado va caliente o el ciclo de prensa se fue, te enteras después de gastar el dinero.",
+    "The first article is the only board whose answer can still change the run. If the barrel measures 20 µm instead of 25, we adjust plating before panel two — not after the shipment is on a plane.": "La primera pieza es la única cuya respuesta todavía puede cambiar la tirada. Si el barril mide 20 µm en vez de 25, ajustamos el baño antes del segundo panel, no cuando el envío ya está en el avión.",
+    "A cross-section is not a certificate. It is a control knob.": "Un corte no es un certificado. Es un mando.",
+    "Process desk, Shenzhen": "Mesa de proceso, Shenzhen",
+    "One panel off the first lot. The dashed ring marks the board that gets cut; the hatched strip at the edge is the coupon we keep with the lot number.": "Un panel de la primera tirada. El círculo discontinuo marca la placa que se corta; la franja rayada del borde es el cupón que guardamos con el número de lote.",
+    "What the cut actually shows": "Qué muestra realmente el corte",
+    "Three numbers come off the slide: plating inside the barrel, annular ring after etch, and dielectric thickness between the planes. On a 1.6 mm four-layer board the first two decide whether the via survives thermal cycling, and the third decides whether the impedance you simulated is the impedance you shipped.": "Del corte salen tres números: cobreado dentro del barril, anillo tras el grabado y espesor dieléctrico entre planos. En una placa de 1,6 mm y cuatro capas, los dos primeros deciden si la vía aguanta los ciclos térmicos y el tercero decide si la impedancia que simulaste es la que enviaste.",
+    "We photograph the slide, file it under the lot number, and send it with the shipment if the customer asks. It is not a marketing document. It is the record of what was in the tank that morning.": "Fotografiamos el corte, lo archivamos por número de lote y lo enviamos con el pedido si el cliente lo pide. No es un documento de marketing: es el registro de lo que había en el baño esa mañana.",
+    "If your current supplier cannot show you a cross-section from your own lot, that is worth one question.": "Si tu proveedor actual no puede enseñarte un corte de tu propio lote, vale la pena una pregunta.",
+    "← All posts": "← Todas las entradas",
+    "Next: the 0.4 mm pitch question →": "Siguiente: la pregunta del paso de 0,4 mm →",
+    "Previous: why we cut the first board →": "Anterior: por qué cortamos la primera placa →",
+
+    "Almost every earbud or watch programme arrives with the same three questions. They are asked in the same order, and the answers have not changed in three years.": "Casi todo programa de auricular o reloj llega con las mismas tres preguntas. Se hacen en el mismo orden y las respuestas no han cambiado en tres años.",
+    "The part is usually a 0.4 mm pitch BGA, sometimes 0.35 mm, sitting on a board that has to be 0.8 mm thick and survive a drop test onto concrete. The questions are about routing, about vias, and about whether the design is buildable at all at that quantity.": "La pieza suele ser un BGA de 0,4 mm, a veces de 0,35 mm, sobre una placa de 0,8 mm que tiene que sobrevivir una caída al hormigón. Las preguntas son de ruteo, de vías y de si el diseño es fabricable con esa cantidad.",
+    "One: can you route out from 0.4 mm?": "Uno: ¿se puede rutear desde 0,4 mm?",
+    "Yes, with 0.1 mm tracks and 0.075 mm clearance, and only if the pad is not over-sized. A 0.4 mm pitch leaves 0.2 mm between pads; two tracks and two gaps need 0.35 mm, which is why the escape usually drops to an inner layer within 2.5 mm of the pad field.": "Sí, con pistas de 0,1 mm y 0,075 mm de separación, y solo si el pad no está sobredimensionado. Un paso de 0,4 mm deja 0,2 mm entre pads; dos pistas y dos huecos piden 0,35 mm, por eso la salida suele bajar a una capa interna en 2,5 mm alrededor del área de pads.",
+    "Two: what via do I have to use?": "Dos: ¿qué vía tengo que usar?",
+    "Laser-drilled blind vias from 0.10 mm, stacked or staggered. Mechanical drills stop being reliable below 0.2 mm at this aspect ratio, and a 0.15 mm mechanical via through 0.8 mm is where the breakage starts — the drill wanders before the bit snaps.": "Vías ciegas taladradas con láser desde 0,10 mm, apiladas o escalonadas. La broca mecánica deja de ser fiable por debajo de 0,2 mm con esta relación de aspecto, y una vía mecánica de 0,15 mm en 0,8 mm es donde empiezan las roturas: la broca se desvía antes de quebrarse.",
+    "Pads at 0.65, 0.50 and 0.40 mm pitch, drawn to the same scale. The bottom row is what a modern earbud looks like at the bond pads.": "Pads de 0,65, 0,50 y 0,40 mm de paso, a la misma escala. La fila de abajo es como se ve un auricular moderno en sus pads.",
+    "Three: is it buildable at my quantity?": "Tres: ¿es fabricable con mi cantidad?",
+    "At 500 pieces, yes, on a standard HDI line with one lamination cycle. At 50 pieces it is still yes, but the setup is the cost, not the boards. That is why we quote prototypes as a fixed engineering charge and repeat orders against the same stackup — the second order should not pay for the first one's learning.": "Con 500 piezas, sí, en una línea HDI estándar con un ciclo de laminación. Con 50 también, pero el coste es el ajuste, no las placas. Por eso cotizamos prototipos como cargo fijo de ingeniería y las repeticiones contra el mismo stackup: el segundo pedido no debe pagar el aprendizaje del primero.",
+    "Send the Gerber and the panel drawing. You get the stackup, the via type and a date — usually the same day.": "Manda el Gerber y el panelizado. Te devolvemos stackup, tipo de vía y fecha, normalmente el mismo día."
+  };
+
+  if (!window.JLUMI_I18N) return;
+  Object.assign(window.JLUMI_I18N.zh, zh);
+  Object.assign(window.JLUMI_I18N.es, es);
+})();
+
+  </script>
+  <script>
 /* JLumi — complete single-page brochure, multilingual. No dependencies. */
 (function () {
   "use strict";
@@ -5298,6 +6080,62 @@ Object.assign(window.JLUMI_I18N.es, {
     es: {
       title: "JLumi \u2014 PCB de consumo y wearables",
       desc: "HDI de 4\u20138 capas, paso BGA de 0,4 mm, v\u00edas l\u00e1ser de 0,10 mm y prototipos en 72 horas para auriculares, relojes y port\u00e1tiles."
+    }
+  };
+  PAGE_META["design-guides"] = {
+    en: {
+      title: "JLumi — Design Guides",
+      desc: "How a four-layer stackup gets decided: three constraints, three stackups we quote every week, five numbers we need before a price, and where prototypes fail first."
+    },
+    zh: {
+      title: "JLumi — 选型指南",
+      desc: "四层板叠层怎么定：三个约束、我们每周都在报的三套叠层、报价前要的五个数字，以及样板最先死在哪里。"
+    },
+    es: {
+      title: "JLumi — Guías de diseño",
+      desc: "Cómo se decide un stackup de cuatro capas: tres restricciones, tres stackups que cotizamos cada semana, cinco datos antes del precio y dónde falla primero el prototipo."
+    }
+  };
+  PAGE_META["blog"] = {
+    en: {
+      title: "JLumi — Blog",
+      desc: "Notes from the shop floor: cross-sections, 0.4 mm pitch decisions, and what we learn from the boards that fail."
+    },
+    zh: {
+      title: "JLumi — 博客",
+      desc: "车间笔记：切片看什么、0.4 mm 间距怎么定，以及从报废板里学到的东西。"
+    },
+    es: {
+      title: "JLumi — Blog",
+      desc: "Notas desde el taller: cortes, decisiones de paso de 0,4 mm y lo que aprendemos de las placas que fallan."
+    }
+  };
+  PAGE_META["blog-cross-section"] = {
+    en: {
+      title: "JLumi — Why we cross-section the first article",
+      desc: "Every lot gets cut open once, on the first board off the line. What a 25 µm slice shows that an electrical test never will."
+    },
+    zh: {
+      title: "JLumi — 为什么我们切第一片",
+      desc: "每一批板只在开头切一片。25 µm 的切片能看出电测永远测不到的东西。"
+    },
+    es: {
+      title: "JLumi — Por qué cortamos la primera pieza",
+      desc: "Cada lote se abre una vez, con la primera placa de la línea. Lo que un corte de 25 µm muestra y un test eléctrico nunca verá."
+    }
+  };
+  PAGE_META["blog-bga-pitch"] = {
+    en: {
+      title: "JLumi — The 0.4 mm pitch question",
+      desc: "Routing out of a 0.4 mm BGA, the via you have to use, and whether the design is buildable at 50 pieces instead of 5,000."
+    },
+    zh: {
+      title: "JLumi — 0.4 mm 间距的问题",
+      desc: "0.4 mm BGA 怎么引出线、必须用什么孔，以及 50 片和 5,000 片的做法差在哪里。"
+    },
+    es: {
+      title: "JLumi — La pregunta del paso de 0,4 mm",
+      desc: "Rutear desde un BGA de 0,4 mm, la vía que hay que usar y si el diseño es fabricable con 50 piezas en vez de 5.000."
     }
   };
 
