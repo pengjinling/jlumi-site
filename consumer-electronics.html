@@ -3989,19 +3989,41 @@ html.anim-on .board-fig.is-in .fig-lab {
 .post-sum { font-size: 0.98rem; line-height: 1.65; color: var(--fog); max-width: 38rem; }
 .post-more {
   display: inline-flex;
-  gap: 0.4rem;
-  margin-top: 0.8rem;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 1rem;
   font-family: var(--mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.12em;
+  font-size: 0.74rem;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
   color: var(--ink);
 }
-.post-more svg { width: 0.85rem; transition: transform 200ms var(--ease); }
-.post-thumb { position: relative; aspect-ratio: 16 / 11; background: var(--paper-2); border: 1px solid var(--line); overflow: hidden; }
-.post-thumb svg { display: block; width: 100%; height: 100%; transition: transform 500ms var(--ease); }
-.post-link:hover .post-title { color: var(--rust); }
-.post-link:hover .post-more svg { transform: translateX(4px); }
+.post-more-time { color: var(--fog); font-size: 0.62rem; letter-spacing: 0.1em; }
+.post-more-label { position: relative; }
+.post-more-label .pm-open { display: none; }
+.post-item.is-open .post-more-label .pm-closed { display: none; }
+.post-item.is-open .post-more-label .pm-open { display: inline; }
+.post-chev {
+  width: 2.1rem;
+  height: 2.1rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  flex: none;
+  transition: background 260ms var(--ease), border-color 260ms var(--ease),
+    color 260ms var(--ease), transform 340ms var(--ease);
+}
+.post-chev svg { width: 0.85rem; height: 0.85rem; display: block; }
+.post-link:hover .post-chev { border-color: var(--rust); color: var(--rust); }
+.post-item.is-open .post-chev {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+  transform: rotate(180deg);
+}
+.post-item.is-open .post-link:hover .post-chev { color: var(--paper); }
 .post-link:hover .post-thumb svg { transform: scale(1.05); }
 .post-link:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 6px; }
 
@@ -4186,8 +4208,7 @@ html.anim-on .board-fig.is-in .fig-lab {
 /* day-4: articles read inside the blog page */
 .post-item { position: relative; }
 .post-link { cursor: pointer; }
-.post-more .icon { transition: transform 420ms var(--ease); }
-.post-item.is-open .post-more .icon { transform: rotate(90deg); }
+.post-link:hover .post-chev svg { transform: none; }
 .post-item.is-open .post-title { color: var(--cobalt); }
 
 .post-panel {
@@ -4235,6 +4256,24 @@ html.anim-on .board-fig.is-in .fig-lab {
 
 .post-item.is-open .post-panel-inner { background: var(--paper-2); }
 .post-item.is-open .post-panel .post-body { border-top-color: transparent; padding-top: 2.6rem; }
+
+.blog-hint {
+  margin: 0.85rem 0 0;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.09em;
+  color: var(--fog);
+}
+.blog-hint::before {
+  content: "";
+  display: inline-block;
+  width: 0.42rem;
+  height: 0.42rem;
+  margin-right: 0.55rem;
+  border-radius: 50%;
+  background: var(--rust);
+  vertical-align: 0.05em;
+}
 
 </style>
 
@@ -5829,6 +5868,9 @@ Object.assign(window.JLUMI_I18N.es, {
     "That is the whole decision: three constraints, three stackups, five numbers. Everything after that is execution.": "整套决定就这些：三个约束、三套叠层、五个数字。剩下的都是执行。",
     "Send inquiry": "发送询盘",
     "Close article": "收起文章",
+    "Read the note": "阅读全文",
+    "Tap any title to read the whole note — it opens right here.": "点标题就在本页展开全文，看完可以收起。",
+    "Close": "收起",
     "Read the other note": "看另一篇",
     "← Close article": "← 收起文章",
     "Read the other note →": "看另一篇 →",
@@ -5971,6 +6013,9 @@ Object.assign(window.JLUMI_I18N.es, {
     "That is the whole decision: three constraints, three stackups, five numbers. Everything after that is execution.": "Esa es toda la decisión: tres restricciones, tres stackups, cinco números. Lo demás es ejecución.",
     "Send inquiry": "Enviar consulta",
     "Close article": "Cerrar el artículo",
+    "Read the note": "Leer la nota",
+    "Tap any title to read the whole note — it opens right here.": "Toca un título para leer la nota completa aquí mismo; se cierra con el botón.",
+    "Close": "Cerrar",
     "Read the other note": "Leer la otra nota",
     "← Close article": "← Cerrar el artículo",
     "Read the other note →": "Leer la otra nota →",
