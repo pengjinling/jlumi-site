@@ -3026,6 +3026,11 @@ table.ledger-table {
   line-height: 1.65;
 }
 .quote-help .text-link { font-size: 0.9rem; }
+.quote-help-price {
+  margin-top: 0.9rem;
+  padding-top: 0;
+  border-top: 0;
+}
 
 /* ---------- Responsive ---------- */
 @media (max-width: 980px) {
@@ -4564,7 +4569,7 @@ html.anim-on .board-fig.is-in .fig-lab {
   letter-spacing: -0.01em;
   text-transform: none;
 }
-.pb-peek .pb-peek-days { margin-left: auto; color: var(--rust-light); }
+.pb-peek .pb-peek-days { margin-left: auto; color: var(--rust-light); text-transform: none; letter-spacing: 0; }
 
 .pb-set { padding-top: 1.05rem; border-top: 1px solid var(--line); }
 .pb-set-head {
@@ -7282,7 +7287,10 @@ Object.assign(window.JLUMI_I18N.es, {
     "The bench gives you the arithmetic in a second. An engineer gives you the quotation — with the DFM notes, the actual freight lane and a date — inside four business hours.":
       "算价表一秒给你算术，工程师给你报价——带 DFM 意见、真实的运输路线和一个日期——四个工作小时内。",
     "Open the quote form": "打开询盘表",
-    "How a quotation is priced": "报价是怎么定下来的"
+    "How a quotation is priced": "报价是怎么定下来的",
+    "Only want the number first? The price bench answers in about a second, before you send anything.":
+      "只想要个数字？算价表一秒就答，而且什么都不用先发出去。",
+    "See the instant price": "去算个参考价"
   };
 
   var es = {
@@ -7367,7 +7375,10 @@ Object.assign(window.JLUMI_I18N.es, {
     "The bench gives you the arithmetic in a second. An engineer gives you the quotation — with the DFM notes, the actual freight lane and a date — inside four business hours.":
       "La mesa te da la aritmética en un segundo. Un ingeniero te da la cotización, con notas DFM, la ruta real de flete y una fecha, en cuatro horas hábiles.",
     "Open the quote form": "Abrir el formulario",
-    "How a quotation is priced": "Cómo se arma una cotización"
+    "How a quotation is priced": "Cómo se arma una cotización",
+    "Only want the number first? The price bench answers in about a second, before you send anything.":
+      "¿Solo quieres el número primero? La mesa responde en un segundo, antes de enviar nada.",
+    "See the instant price": "Ver el precio al instante"
   };
 
   if (!window.JLUMI_I18N) return;
