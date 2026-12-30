@@ -4183,6 +4183,59 @@ html.anim-on .board-fig.is-in .fig-lab {
 /* day-4 refinements 3 */
 .stackpick-tab { justify-content: center; text-align: center; }
 
+/* day-4: articles read inside the blog page */
+.post-item { position: relative; }
+.post-link { cursor: pointer; }
+.post-more .icon { transition: transform 420ms var(--ease); }
+.post-item.is-open .post-more .icon { transform: rotate(90deg); }
+.post-item.is-open .post-title { color: var(--cobalt); }
+
+.post-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 620ms var(--ease);
+}
+.post-item.is-open .post-panel { grid-template-rows: 1fr; }
+.post-panel-inner { overflow: hidden; min-height: 0; }
+.post-panel .post-body {
+  max-width: 48rem;
+  margin-left: calc(6.4rem + clamp(1.2rem, 3vw, 2.6rem));
+  border-top: 1px solid var(--line);
+  padding: 2.2rem 0 2.2rem;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 480ms var(--ease) 110ms, transform 480ms var(--ease) 110ms;
+}
+.post-item.is-open .post-panel .post-body { opacity: 1; transform: none; }
+.post-panel .post-body > p:first-child { margin-top: 0; }
+
+.post-back {
+  appearance: none;
+  -webkit-appearance: none;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 0 0 0.15rem;
+  font: inherit;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 260ms var(--ease), color 260ms var(--ease);
+}
+.post-back:hover { border-color: var(--rust); color: var(--rust); }
+
+@media (max-width: 1100px) {
+  .post-panel .post-body { margin-left: calc(5rem + clamp(1.2rem, 3vw, 2.6rem)); }
+}
+@media (max-width: 760px) {
+  .post-panel .post-body { margin-left: 0; padding: 1.9rem 0 1.6rem; }
+}
+
+.post-item.is-open .post-panel-inner { background: var(--paper-2); }
+.post-item.is-open .post-panel .post-body { border-top-color: transparent; padding-top: 2.6rem; }
+
 </style>
 
   <script>
@@ -4280,8 +4333,8 @@ html.anim-on .board-fig.is-in .fig-lab {
 
         <ol class="post-list">
 
-          <li class="post-item" data-anim>
-            <a class="post-link" href="blog-cross-section.html">
+          <li class="post-item" data-post="cross" data-anim>
+            <a class="post-link" href="#cross" aria-expanded="false" aria-controls="post-panel-cross">
               <p class="post-date"><span>2026</span><strong>12 · 18</strong></p>
               <div class="post-copy">
                 <p class="post-tag">Quality</p>
@@ -4310,11 +4363,74 @@ html.anim-on .board-fig.is-in .fig-lab {
                   <line x1="104" y1="74" x2="126" y2="74" stroke="#1E40AF" stroke-width="1" stroke-dasharray="3 3"></line>
                 </svg>
               </figure>
+                        </a>
+            <div class="post-panel" id="post-panel-cross">
+              <div class="post-panel-inner">
+                <div class="post-body">
+          <p class="post-lede">Every lot we run gets cut open once. It happens at the start, on the first board off the line, and it is the cheapest inspection in the building.</p>
+
+          <p>A cross-section is a 25 µm slice through a plated hole, mounted in resin and polished until the copper reads clean under a microscope. It shows barrel plating thickness, resin smear, voids under a thermal pad, and whether the laminate actually laminated. None of that is visible from the outside, and none of it is caught by an electrical test.</p>
+
+          <h2>Why the first board, and not the last</h2>
+          <p>Statistically, the last board of a lot is the more representative one. Practically, it is useless: by the time the last panel reaches inspection, three hundred boards have been built on the same setup. If the etch bath is running hot or the press cycle drifted, you find out after the money is spent.</p>
+          <p>The first article is the only board whose answer can still change the run. If the barrel measures 20 µm instead of 25, we adjust plating before panel two — not after the shipment is on a plane.</p>
+
+          <blockquote class="post-quote">
+            A cross-section is not a certificate. It is a control knob.
+            <cite>Process desk, Shenzhen</cite>
+          </blockquote>
+
+          <figure class="post-fig">
+            <div class="post-fig-frame">
+              <svg viewBox="0 0 760 250" role="img" aria-label="A production panel with four boards and one coupon strip marked for cutting">
+                <rect x="46" y="34" width="668" height="182" fill="none" stroke="#101B32" stroke-width="1.4" opacity="0.7"></rect>
+                <rect x="70" y="56" width="270" height="66" fill="#FBF0DE" stroke="#B45309" stroke-width="1.3"></rect>
+                <rect x="70" y="132" width="270" height="62" fill="#FBF0DE" stroke="#B45309" stroke-width="1.3"></rect>
+                <rect x="356" y="56" width="270" height="66" fill="#FBF0DE" stroke="#B45309" stroke-width="1.3"></rect>
+                <rect x="356" y="132" width="270" height="62" fill="#FBF0DE" stroke="#B45309" stroke-width="1.3"></rect>
+                <g stroke="#101B32" stroke-width="1" opacity="0.45">
+                  <line x1="360" y1="34" x2="360" y2="216"></line>
+                  <line x1="46" y1="124" x2="714" y2="124"></line>
+                </g>
+                <rect x="648" y="56" width="48" height="138" fill="#EFDFC8" stroke="#B45309" stroke-width="1.5"></rect>
+                <g stroke="#B45309" stroke-width="1" opacity="0.8">
+                  <line x1="652" y1="192" x2="664" y2="60"></line>
+                  <line x1="660" y1="192" x2="672" y2="60"></line>
+                  <line x1="668" y1="192" x2="680" y2="60"></line>
+                  <line x1="676" y1="192" x2="688" y2="60"></line>
+                  <line x1="684" y1="192" x2="696" y2="60"></line>
+                </g>
+                <circle cx="205" cy="95" r="46" fill="none" stroke="#1E40AF" stroke-width="1.3" stroke-dasharray="4 4"></circle>
+                <line x1="251" y1="95" x2="330" y2="95" stroke="#1E40AF" stroke-width="1" stroke-dasharray="3 3"></line>
+                <circle cx="205" cy="95" r="4" fill="#1E40AF"></circle>
+              </svg>
+            </div>
+            <figcaption><span>Fig. 14</span> One panel off the first lot. The dashed ring marks the board that gets cut; the hatched strip at the edge is the coupon we keep with the lot number.</figcaption>
+          </figure>
+
+          <h2>What the cut actually shows</h2>
+          <p>Three numbers come off the slide: plating inside the barrel, annular ring after etch, and dielectric thickness between the planes. On a 1.6 mm four-layer board the first two decide whether the via survives thermal cycling, and the third decides whether the impedance you simulated is the impedance you shipped.</p>
+          <p>We photograph the slide, file it under the lot number, and send it with the shipment if the customer asks. It is not a marketing document. It is the record of what was in the tank that morning.</p>
+
+          <div class="post-end">
+            <p>If your current supplier cannot show you a cross-section from your own lot, that is worth one question.</p>
+            <a class="btn" href="quote.html">
+              Send inquiry
+              <svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
+          </div>
+
+          <nav class="post-next" aria-label="More posts">
+            <button class="post-back" type="button" data-close-post>← Close article</button>
+            <button class="post-back" type="button" data-open-post="pitch">Read the other note →</button>
+          </nav>
+                </div>
+              </div>
+            </div>
           </li>
 
-          <li class="post-item" data-anim>
-            <a class="post-link" href="blog-bga-pitch.html">
+          <li class="post-item" data-post="pitch" data-anim>
+            <a class="post-link" href="#pitch" aria-expanded="false" aria-controls="post-panel-pitch">
               <p class="post-date"><span>2026</span><strong>12 · 09</strong></p>
               <div class="post-copy">
                 <p class="post-tag">HDI</p>
@@ -4340,7 +4456,73 @@ html.anim-on .board-fig.is-in .fig-lab {
                   <text x="78" y="98" font-family="monospace" font-size="7" fill="#B45309">0.40</text>
                 </svg>
               </figure>
+                        </a>
+            <div class="post-panel" id="post-panel-pitch">
+              <div class="post-panel-inner">
+                <div class="post-body">
+          <p class="post-lede">Almost every earbud or watch programme arrives with the same three questions. They are asked in the same order, and the answers have not changed in three years.</p>
+
+          <p>The part is usually a 0.4 mm pitch BGA, sometimes 0.35 mm, sitting on a board that has to be 0.8 mm thick and survive a drop test onto concrete. The questions are about routing, about vias, and about whether the design is buildable at all at that quantity.</p>
+
+          <h2>One: can you route out from 0.4 mm?</h2>
+          <p>Yes, with 0.1 mm tracks and 0.075 mm clearance, and only if the pad is not over-sized. A 0.4 mm pitch leaves 0.2 mm between pads; two tracks and two gaps need 0.35 mm, which is why the escape usually drops to an inner layer within 2.5 mm of the pad field.</p>
+
+          <h2>Two: what via do I have to use?</h2>
+          <p>Laser-drilled blind vias from 0.10 mm, stacked or staggered. Mechanical drills stop being reliable below 0.2 mm at this aspect ratio, and a 0.15 mm mechanical via through 0.8 mm is where the breakage starts — the drill wanders before the bit snaps.</p>
+
+          <figure class="post-fig">
+            <div class="post-fig-frame">
+              <svg viewBox="0 0 760 230" role="img" aria-label="Three rows of pads at 0.65, 0.50 and 0.40 millimetre pitch, drawn to the same scale">
+                <rect x="56" y="18" width="648" height="194" fill="#FCF5E8" stroke="#DFD2BD" stroke-width="1"></rect>
+                <g fill="#1E40AF">
+                  <circle cx="100" cy="64" r="7.5"></circle><circle cx="165" cy="64" r="7.5"></circle><circle cx="230" cy="64" r="7.5"></circle><circle cx="295" cy="64" r="7.5"></circle><circle cx="360" cy="64" r="7.5"></circle>
+                  <circle cx="100" cy="118" r="7.5"></circle><circle cx="150" cy="118" r="7.5"></circle><circle cx="200" cy="118" r="7.5"></circle><circle cx="250" cy="118" r="7.5"></circle><circle cx="300" cy="118" r="7.5"></circle>
+                  <circle cx="100" cy="172" r="7.5"></circle><circle cx="140" cy="172" r="7.5"></circle><circle cx="180" cy="172" r="7.5"></circle><circle cx="220" cy="172" r="7.5"></circle><circle cx="260" cy="172" r="7.5"></circle>
+                </g>
+                <g stroke="#B45309" stroke-width="1.2">
+                  <line x1="100" y1="86" x2="165" y2="86"></line>
+                  <line x1="100" y1="82" x2="100" y2="90"></line>
+                  <line x1="165" y1="82" x2="165" y2="90"></line>
+                  <line x1="100" y1="140" x2="150" y2="140"></line>
+                  <line x1="100" y1="136" x2="100" y2="144"></line>
+                  <line x1="150" y1="136" x2="150" y2="144"></line>
+                  <line x1="100" y1="194" x2="140" y2="194"></line>
+                  <line x1="100" y1="190" x2="100" y2="198"></line>
+                  <line x1="140" y1="190" x2="140" y2="198"></line>
+                </g>
+                <g stroke="#9A8A72" stroke-width="1" stroke-dasharray="2 4" opacity="0.8">
+                  <line x1="170" y1="86" x2="452" y2="86"></line>
+                  <line x1="155" y1="140" x2="452" y2="140"></line>
+                  <line x1="145" y1="194" x2="452" y2="194"></line>
+                </g>
+                <g fill="#B45309" font-family="'JetBrains Mono', monospace" font-size="10" letter-spacing="0.08em" text-anchor="end">
+                  <text x="700" y="90">0.65 mm</text>
+                  <text x="700" y="144">0.50 mm</text>
+                  <text x="700" y="198">0.40 mm</text>
+                </g>
+              </svg>
+            </div>
+            <figcaption><span>Fig. 15</span> Pads at 0.65, 0.50 and 0.40 mm pitch, drawn to the same scale. The bottom row is what a modern earbud looks like at the bond pads.</figcaption>
+          </figure>
+
+          <h2>Three: is it buildable at my quantity?</h2>
+          <p>At 500 pieces, yes, on a standard HDI line with one lamination cycle. At 50 pieces it is still yes, but the setup is the cost, not the boards. That is why we quote prototypes as a fixed engineering charge and repeat orders against the same stackup — the second order should not pay for the first one's learning.</p>
+
+          <div class="post-end">
+            <p>Send the Gerber and the panel drawing. You get the stackup, the via type and a date — usually the same day.</p>
+            <a class="btn" href="quote.html">
+              Send inquiry
+              <svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
+          </div>
+
+          <nav class="post-next" aria-label="More posts">
+            <button class="post-back" type="button" data-close-post>← Close article</button>
+            <button class="post-back" type="button" data-open-post="cross">Read the other note →</button>
+          </nav>
+                </div>
+              </div>
+            </div>
           </li>
 
         </ol>
@@ -5710,6 +5892,10 @@ Object.assign(window.JLUMI_I18N.es, {
     "Panelisation without a 5 mm rail — the machine cannot grip the panel, so the first article is scrap": "拼板不留 5 mm 工艺边——机器夹不住，第一片就是废板",
     "That is the whole decision: three constraints, three stackups, five numbers. Everything after that is execution.": "整套决定就这些：三个约束、三套叠层、五个数字。剩下的都是执行。",
     "Send inquiry": "发送询盘",
+    "Close article": "收起文章",
+    "Read the other note": "看另一篇",
+    "← Close article": "← 收起文章",
+    "Read the other note →": "看另一篇 →",
     "Keep reading": "接着读",
     "Two more notes from the floor.": "还有两篇来自车间的笔记。",
     "Open the blog": "打开博客",
@@ -5848,6 +6034,10 @@ Object.assign(window.JLUMI_I18N.es, {
     "Panelisation without a 5 mm rail — the machine cannot grip the panel, so the first article is scrap": "Panelizado sin rail de 5 mm: la máquina no agarra el panel y la primera pieza es chatarra",
     "That is the whole decision: three constraints, three stackups, five numbers. Everything after that is execution.": "Esa es toda la decisión: tres restricciones, tres stackups, cinco números. Lo demás es ejecución.",
     "Send inquiry": "Enviar consulta",
+    "Close article": "Cerrar el artículo",
+    "Read the other note": "Leer la otra nota",
+    "← Close article": "← Cerrar el artículo",
+    "Read the other note →": "Leer la otra nota →",
     "Keep reading": "Sigue leyendo",
     "Two more notes from the floor.": "Dos notas más desde el taller.",
     "Open the blog": "Abrir el blog",
@@ -6587,6 +6777,101 @@ Object.assign(window.JLUMI_I18N.es, {
     a.addEventListener("click", function () {
       setCurrent(a.getAttribute("href").slice(1));
     });
+  });
+})();
+
+  </script>
+  <script>
+(function () {
+  var bar = document.querySelector(".read-bar");
+  if (!bar) return;
+
+  var article = document.querySelector(".post");
+  var ticking = false;
+
+  function update() {
+    ticking = false;
+    var height = article ? article.offsetHeight : document.documentElement.scrollHeight;
+    var start = article ? article.offsetTop : 0;
+    var view = window.innerHeight;
+    var done = (window.scrollY + view * 0.35 - start) / Math.max(1, height - view * 0.35);
+    bar.style.transform = "scaleX(" + Math.min(1, Math.max(0, done)).toFixed(4) + ")";
+  }
+
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(update);
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  update();
+})();
+
+/* ---------- read the articles inside the blog page ---------- */
+(function () {
+  var items = Array.prototype.slice.call(document.querySelectorAll(".post-item[data-post]"));
+  if (!items.length) return;
+
+  function setOpen(item, open, scroll) {
+    item.classList.toggle("is-open", open);
+    var link = item.querySelector(".post-link");
+    if (link) link.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open && scroll) {
+      var top = item.getBoundingClientRect().top + window.scrollY - 96;
+      window.scrollTo({ top: top, behavior: "smooth" });
+    }
+  }
+
+  function clearHash() {
+    if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
+  }
+
+  function openBySlug(slug, scroll) {
+    var target = null;
+    items.forEach(function (it) { if (it.getAttribute("data-post") === slug) target = it; });
+    if (!target) return false;
+    items.forEach(function (it) { if (it !== target) setOpen(it, false, false); });
+    setOpen(target, true, scroll);
+    if (history.replaceState) history.replaceState(null, "", "#" + slug);
+    return true;
+  }
+
+  items.forEach(function (item) {
+    var link = item.querySelector(".post-link");
+    if (link) {
+      link.addEventListener("click", function (event) {
+        event.preventDefault();
+        if (item.classList.contains("is-open")) {
+          setOpen(item, false, false);
+          clearHash();
+        } else {
+          openBySlug(item.getAttribute("data-post"), true);
+        }
+      });
+    }
+    Array.prototype.forEach.call(item.querySelectorAll("[data-close-post]"), function (btn) {
+      btn.addEventListener("click", function () {
+        setOpen(item, false, false);
+        clearHash();
+        var top = item.getBoundingClientRect().top + window.scrollY - 96;
+        window.scrollTo({ top: top, behavior: "smooth" });
+      });
+    });
+    Array.prototype.forEach.call(item.querySelectorAll("[data-open-post]"), function (btn) {
+      btn.addEventListener("click", function () {
+        openBySlug(btn.getAttribute("data-open-post"), true);
+      });
+    });
+  });
+
+  var initial = (location.hash || "").replace("#", "");
+  if (initial) openBySlug(initial, false);
+
+  window.addEventListener("hashchange", function () {
+    var slug = (location.hash || "").replace("#", "");
+    if (slug) openBySlug(slug, true);
   });
 })();
 
