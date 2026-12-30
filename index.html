@@ -3162,6 +3162,8 @@ button { color: inherit; }
             <li><a href="how-it-works.html">How it works</a></li>
             <li><a href="shipping.html">Shipping</a></li>
             <li><a href="quote.html">Quote</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
             <li><a href="#view-contact">Contact</a></li>
           </ul>
         </div>
@@ -4695,6 +4697,319 @@ Object.assign(window.JLUMI_I18N.es, {
 
   </script>
   <script>
+/* Day 5 — Privacy / Terms / 404 dictionaries (zh + es) */
+(function () {
+  var zh = {
+    "Privacy Policy": "隐私政策",
+    "Terms of Service": "服务条款",
+    "Last updated 2026-12-31": "最后更新 2026-12-31",
+    "Effective 2026-12-31": "生效日期 2026-12-31",
+    "On this page": "本页目录",
+    "5 sections": "5 节",
+    "6 sections": "6 节",
+    "Document": "文档",
+    "Version 1.0": "版本 1.0",
+    "Document 01 · Privacy": "文档 01 · 隐私",
+    "Document 02 · Terms": "文档 02 · 条款",
+
+    "We ask for a name, a work email and a set of files. This page says exactly what happens to them, who else sees them, and how to have them removed.":
+      "我们只会要一个名字、一个工作邮箱和一组文件。这一页把它们的去向写清楚：会发生什么、还有谁看得到、想删掉该找谁。",
+    "What we hold, and why": "我们手里有什么，为什么留",
+    "A quote request is a small amount of data and a large amount of trust. Both are handled by the same four people, in one office, in Shenzhen.":
+      "一次询价，数据很少，信任很重。这两样都由深圳同一间办公室的四个人经手。",
+    "Applies to jlumi-site": "适用于 jlumi-site",
+    "No cookies for advertising": "不用广告 cookie",
+
+    "What we collect": "我们收集什么",
+    "Why we hold it": "为什么要留",
+    "Who else sees it": "还有谁会看到",
+    "How long we keep it": "保存多久",
+    "Your choices": "你的选择",
+    "Two things, and only when you send them: the details you type into the inquiry form — name, work email, company, country, and what you need built — and the files you attach, usually a Gerber, a BOM or a drawing.":
+      "只有两样，而且只有你主动发来的时候才有：你在询盘表里填的信息——名字、工作邮箱、公司、国家、要做什么板——以及你附上的文件，通常是 Gerber、BOM 或图纸。",
+    "Our server also writes a plain access log: IP address, browser, the page you asked for and the time. It exists to keep the site up, not to build a profile.":
+      "服务器另有一份普通访问日志：IP、浏览器、你请求的页面和时间。它只是为了站点别挂，不是用来给你做画像。",
+    "What we collect, why, and how long we keep it": "收什么、为什么、留多久",
+    "Field": "字段",
+    "Why it is here": "为什么留着",
+    "Kept for": "保留时长",
+    "Name & work email": "名字与工作邮箱",
+    "So we can answer the quote": "好回复你的报价",
+    "24 months": "24 个月",
+    "Company & country": "公司与国家",
+    "Freight and tax depend on it": "运费和税看这两项",
+    "Gerber, BOM, drawings": "Gerber、BOM、图纸",
+    "To price it, and to build it if ordered": "用来核价，下单后用来生产",
+    "5 years": "5 年",
+    "Access log: IP, browser": "访问日志：IP、浏览器",
+    "Security and uptime": "安全与稳定",
+    "14 days": "14 天",
+    "Your details are used for one thread of work: answer the inquiry, ask the two or three questions a real quote needs, and keep the record while the order is open.":
+      "你的资料只走一条线：回复询盘、问清一个真实报价需要的两三个问题、在订单没结束时留着这份记录。",
+    "That is the whole list. If we email you after a quote, it is about that quote.":
+      "就这些，没有别的。报价之后如果给你发邮件，也是因为那张报价。",
+    "We do not sell or rent the list.": "我们不出售、不出租名单。",
+    "We do not run advertising pixels or retargeting tags.": "我们不挂广告像素，不做再营销标签。",
+    "We do not add you to a newsletter you did not ask for.": "不会把你塞进你没订的简报。",
+    "Engineers and the process desk see the files, because someone has to read the stackup. Outside the company, only two kinds of hands touch the data: the carrier that delivers a shipment gets a name, an address and a phone number, and the payment provider gets what an invoice needs. Both get the minimum for that single step.":
+      "工程师和工艺台会看这些文件，因为叠层总得有人读。公司之外只有两类人碰数据：送货的承运商拿到姓名、地址和电话；收款方拿到发票必需的信息。两者都只给这一步的最小量。",
+    "If a customer asks us to sign an NDA, we sign it before the files move.":
+      "客户要签保密协议，我们先签，再动文件。",
+    "A quote that never became an order is deleted after 24 months. Files for a board we actually built are kept for five years, because a repeat order should not need a new upload — and deleted earlier if you ask.":
+      "没变成订单的报价，24 个月后删掉。真做过的板，文件留五年，因为返单不该再传一次——你要求的话，也可以提前删。",
+    "Access logs roll off after 14 days. Backups follow the same clock, plus thirty days for the tape to rotate.":
+      "访问日志 14 天后滚掉。备份走同一个时钟，再加三十天等磁带轮转。",
+    "Write to the address below and ask for a copy of what we hold, a correction, or deletion. We answer within five working days, from the same mailbox, without asking you to fill in another form.":
+      "写信到下面这个邮箱，要一份我们手里的副本、要求更正，或者要求删除。五个工作日内回复，还是同一个邮箱，不会再让你填一张表。",
+    "If you are in the EU or the UK, that mailbox is also the contact for a request under the GDPR. If you are in California, it is the notice address for a request under the CCPA.":
+      "你在欧盟或英国，这个邮箱也是 GDPR 申请的入口；你在加州，它就是 CCPA 申请的通知地址。",
+    "Questions about this document": "关于这份文档的问题",
+    "One mailbox, one person:": "一个邮箱，一个人：",
+    "Read the Terms of Service": "读服务条款",
+    "Read the Privacy Policy": "读隐私政策",
+    "Before you send files": "发文件之前",
+    "Ask us to sign the NDA first.": "先让我们把保密协议签了。",
+
+    "What a quote covers, when the clock starts, and what happens if a board arrives wrong. Six short sections, no legal fog.":
+      "报价包含什么、工期从哪天算、板子到货不对怎么办。六小节，不玩法律黑话。",
+    "The rules we work under": "我们按这套规矩干活",
+    "A quote is a promise with a date on it. These six sections are how we keep both — written for a buyer who has read enough terms to be tired of them.":
+      "报价是一个带日期的承诺。这六节讲我们怎么把两样都守住——写给已经看条款看到烦的买家。",
+    "Applies to every order": "适用于每一张订单",
+    "Governing law: Shenzhen": "适用法律：深圳",
+
+    "Quotation": "报价",
+    "Every quote is built from the files you send and the quantity you ask for. Change either, and the number changes with it — that is not a negotiating position, it is how the panel is priced.":
+      "每张报价都由你发来的文件和你要的数量算出来。改任何一个，价格跟着改——这不是谈判姿态，是板料就这么算钱。",
+    "A quote is valid for seven days, because copper, laminate and air freight move faster than a purchase order sometimes does. Setup, tooling, electrical test and packaging are already inside the unit price. If a line is not in the quote, it is not in the price.":
+      "报价有效期七天，因为铜价、板材和空运有时跑得比一张采购单还快。开料、工装、电测和包装都已在单价里。报价上没有的项目，价格里也没有。",
+    "All prices are in US dollars, ex our Shenzhen floor unless the quote says DDP.":
+      "所有价格以美元计，除报价注明 DDP 外，均为深圳出厂价。",
+    "Orders and payment": "订单与付款",
+    "Orders & payment": "订单与付款",
+    "An order starts when three things are in hand: a written PO that matches the quote, the final files, and the payment the quote asks for. Prototypes are paid in full before the line is booked. Production runs are 50% deposit, with the balance before shipment.":
+      "三样东西到手，订单才算开始：与报价一致的书面采购单、最终文件、报价要求的付款。打样要在排产前付全款；量产先付 50% 定金，余款发货前付清。",
+    "Bank transfer is the default. Card and PayPal work too; the processor's fee is shown at checkout rather than buried in the unit price.":
+      "默认电汇。信用卡和 PayPal 也可以；手续费在结算时明示，不埋进单价里。",
+    "Lead time": "交期",
+    "The clock starts when the files are final and the payment has landed — not when the first email arrives. Samples leave in 24–72 hours. A production run takes 5–7 working days. DDP delivery adds 3–5 days in transit.":
+      "工期从文件定稿、款到账那天算，不是从第一封邮件算。样品 24–72 小时发出；量产 5–7 个工作日；DDP 再加 3–5 天运输。",
+    "If your files change after the line is booked, the date moves with them. We tell you the new date the same day, not the day before shipment.":
+      "排产之后文件再改，日期跟着改。新日期当天告诉你，不留到发货前一天。",
+    "What each stage takes, from final files to delivery": "每个阶段要多久：从文件定稿到送达",
+    "Stage": "阶段",
+    "Clock starts": "计时起点",
+    "Files received": "收到文件",
+    "4 hours": "4 小时",
+    "Samples": "样品",
+    "Files final + payment": "文件定稿 + 付款",
+    "Deposit + final files": "定金 + 最终文件",
+    "DDP delivery": "DDP 送达",
+    "Shipment handed to carrier": "货交给承运商",
+    "Quality and after-sales": "品质与售后",
+    "Quality & after-sales": "品质与售后",
+    "Boards are built and inspected to IPC-A-600 class 2; assemblies to IPC-A-610 class 2. The inspection record ships with the lot. If a board does not meet that standard, tell us within 30 days of delivery and quote the lot number.":
+      "板按 IPC-A-600 二级制造与检验，组件按 IPC-A-610 二级。检验记录随批出货。板不达标，收货 30 天内告诉我们，并给出批号。",
+    "We rework or remake the affected boards, and we pay the freight on the return. Our liability stops at the value of the invoice for that lot: we cannot cover the cost of a product built around the board, and we are not responsible for a design error that was already in the files we were asked to build.":
+      "受影响的板我们返修或重做，回程运费我们出。责任到该批发票金额为止：板子外面那个产品的成本我们赔不了，文件里本来就有的设计错误也不归我们。",
+    "Files and intellectual property": "文件与知识产权",
+    "Files & IP": "文件与知识产权",
+    "The Gerbers, the BOM and the drawings stay yours. We use them to quote your inquiry and to build your order, and for nothing else — no reuse, no resale, no case study without a written yes from you.":
+      "Gerber、BOM 和图纸始终是你的。我们只用来给你报价、按单生产，别的什么都不做——不挪用、不转卖，没有你书面同意也不做案例。",
+    "If you need an NDA before the first upload, ask; it is signed before anything is opened.":
+      "第一次上传前要保密协议就说，东西还没打开，协议先签。",
+    "Changes and contact": "变更与联系",
+    "Changes & contact": "变更与联系",
+    "If these terms change, the date at the top changes with them. An order already accepted keeps the terms it was quoted under.":
+      "条款改了，页顶日期跟着改。已经接下的订单，按当时报价的那一版走。",
+    "Questions about any section above go to the mailbox below. We answer in English, Chinese and Spanish.":
+      "上面任何一节有疑问，写信到下面的邮箱。我们用英文、中文和西班牙文回复。",
+    "Start with a quote": "从一张报价开始",
+    "Seven days is longer than most.": "七天，比多数人给的都长。",
+
+    "Error 404": "错误 404",
+    "Page not found": "页面不存在",
+    "The link is old, or the page moved. Nothing is broken in your browser — there is simply no pad at this address.":
+      "链接旧了，或者页面挪了。你的浏览器没坏——只是这个地址上没有焊盘。",
+    "Back to Home": "回首页",
+    "Or ask us directly": "或者直接问我们",
+    "Fig. 16": "图 16",
+    "Routed all the way across, and then nothing to land on.":
+      "一路布过来，最后没地方落。",
+    "Where to go instead": "换个地方去",
+    "4 routes": "4 条路",
+    "Design guides": "选型指南",
+    "Stackups, the five numbers we need, and where prototypes fail first.":
+      "叠层、我们需要的五个数，以及打样最先崩在哪。",
+    "Shop-floor notes, read in place, no separate pages.":
+      "车间笔记，就地读完，不另开页面。",
+    "Send a Gerber and get a price back in about four hours.":
+      "发个 Gerber，四小时左右回价。",
+    "MOQ, files, freight, payment — answered up front.":
+      "起订量、文件、运费、付款——都写在前面。",
+    "Sent here by a link on our own site? Tell us:":
+      "是站内链接把你带到这儿的？告诉我们："
+  };
+
+  var es = {
+    "Privacy Policy": "Política de privacidad",
+    "Terms of Service": "Términos del servicio",
+    "Last updated 2026-12-31": "Última actualización 2026-12-31",
+    "Effective 2026-12-31": "Vigente desde 2026-12-31",
+    "On this page": "En esta página",
+    "5 sections": "5 secciones",
+    "6 sections": "6 secciones",
+    "Document": "Documento",
+    "Version 1.0": "Versión 1.0",
+    "Document 01 · Privacy": "Documento 01 · Privacidad",
+    "Document 02 · Terms": "Documento 02 · Condiciones",
+
+    "We ask for a name, a work email and a set of files. This page says exactly what happens to them, who else sees them, and how to have them removed.":
+      "Pedimos un nombre, un correo de trabajo y unos archivos. Esta página dice exactamente qué pasa con ellos, quién más los ve y cómo pedir que se borren.",
+    "What we hold, and why": "Qué guardamos, y por qué",
+    "A quote request is a small amount of data and a large amount of trust. Both are handled by the same four people, in one office, in Shenzhen.":
+      "Una solicitud de cotización son pocos datos y mucha confianza. Ambas cosas las manejan las mismas cuatro personas, en una sola oficina, en Shenzhen.",
+    "Applies to jlumi-site": "Aplica a jlumi-site",
+    "No cookies for advertising": "Sin cookies publicitarias",
+
+    "What we collect": "Qué recogemos",
+    "Why we hold it": "Por qué lo guardamos",
+    "Who else sees it": "Quién más lo ve",
+    "How long we keep it": "Cuánto tiempo lo guardamos",
+    "Your choices": "Tus opciones",
+    "Two things, and only when you send them: the details you type into the inquiry form — name, work email, company, country, and what you need built — and the files you attach, usually a Gerber, a BOM or a drawing.":
+      "Dos cosas, y solo cuando tú las envías: los datos que escribes en el formulario —nombre, correo de trabajo, empresa, país y qué necesitas fabricar— y los archivos que adjuntas, normalmente un Gerber, un BOM o un plano.",
+    "Our server also writes a plain access log: IP address, browser, the page you asked for and the time. It exists to keep the site up, not to build a profile.":
+      "Nuestro servidor también escribe un registro de acceso simple: dirección IP, navegador, página solicitada y hora. Sirve para mantener el sitio en pie, no para crear un perfil.",
+    "What we collect, why, and how long we keep it": "Qué recogemos, por qué y cuánto tiempo",
+    "Field": "Campo",
+    "Why it is here": "Para qué está",
+    "Kept for": "Se conserva",
+    "Name & work email": "Nombre y correo de trabajo",
+    "So we can answer the quote": "Para responder a la cotización",
+    "24 months": "24 meses",
+    "Company & country": "Empresa y país",
+    "Freight and tax depend on it": "De eso dependen el flete y los impuestos",
+    "Gerber, BOM, drawings": "Gerber, BOM, planos",
+    "To price it, and to build it if ordered": "Para cotizar y, si hay pedido, para fabricar",
+    "5 years": "5 años",
+    "Access log: IP, browser": "Registro de acceso: IP, navegador",
+    "Security and uptime": "Seguridad y disponibilidad",
+    "14 days": "14 días",
+    "Your details are used for one thread of work: answer the inquiry, ask the two or three questions a real quote needs, and keep the record while the order is open.":
+      "Tus datos se usan para un solo hilo de trabajo: responder la consulta, hacer las dos o tres preguntas que una cotización real necesita y guardar el registro mientras el pedido esté abierto.",
+    "That is the whole list. If we email you after a quote, it is about that quote.":
+      "Eso es toda la lista. Si te escribimos después de una cotización, es por esa cotización.",
+    "We do not sell or rent the list.": "No vendemos ni alquilamos la lista.",
+    "We do not run advertising pixels or retargeting tags.": "No usamos píxeles publicitarios ni etiquetas de retargeting.",
+    "We do not add you to a newsletter you did not ask for.": "No te añadimos a un boletín que no pediste.",
+    "Engineers and the process desk see the files, because someone has to read the stackup. Outside the company, only two kinds of hands touch the data: the carrier that delivers a shipment gets a name, an address and a phone number, and the payment provider gets what an invoice needs. Both get the minimum for that single step.":
+      "Los ingenieros y la mesa de proceso ven los archivos, porque alguien tiene que leer el stackup. Fuera de la empresa solo dos tipos de manos tocan los datos: el transportista que entrega un envío recibe nombre, dirección y teléfono, y el proveedor de pagos recibe lo que una factura necesita. Ambos reciben lo mínimo para ese único paso.",
+    "If a customer asks us to sign an NDA, we sign it before the files move.":
+      "Si un cliente nos pide firmar un NDA, lo firmamos antes de que los archivos se muevan.",
+    "A quote that never became an order is deleted after 24 months. Files for a board we actually built are kept for five years, because a repeat order should not need a new upload — and deleted earlier if you ask.":
+      "Una cotización que nunca fue pedido se borra a los 24 meses. Los archivos de una placa que sí fabricamos se guardan cinco años, porque un pedido repetido no debería exigir otra subida; y se borran antes si lo pides.",
+    "Access logs roll off after 14 days. Backups follow the same clock, plus thirty days for the tape to rotate.":
+      "Los registros de acceso se descartan a los 14 días. Las copias de seguridad siguen el mismo reloj, más treinta días para que la cinta rote.",
+    "Write to the address below and ask for a copy of what we hold, a correction, or deletion. We answer within five working days, from the same mailbox, without asking you to fill in another form.":
+      "Escribe a la dirección de abajo y pide una copia de lo que guardamos, una corrección o el borrado. Respondemos en cinco días laborables, desde el mismo buzón, sin pedirte otro formulario.",
+    "If you are in the EU or the UK, that mailbox is also the contact for a request under the GDPR. If you are in California, it is the notice address for a request under the CCPA.":
+      "Si estás en la UE o el Reino Unido, ese buzón es también el contacto para una solicitud bajo el RGPD. Si estás en California, es la dirección de aviso para una solicitud bajo la CCPA.",
+    "Questions about this document": "Preguntas sobre este documento",
+    "One mailbox, one person:": "Un buzón, una persona:",
+    "Read the Terms of Service": "Leer los Términos del servicio",
+    "Read the Privacy Policy": "Leer la Política de privacidad",
+    "Before you send files": "Antes de enviar archivos",
+    "Ask us to sign the NDA first.": "Pídenos firmar el NDA primero.",
+
+    "What a quote covers, when the clock starts, and what happens if a board arrives wrong. Six short sections, no legal fog.":
+      "Qué cubre una cotización, cuándo arranca el reloj y qué pasa si una placa llega mal. Seis apartados cortos, sin niebla legal.",
+    "The rules we work under": "Las reglas con las que trabajamos",
+    "A quote is a promise with a date on it. These six sections are how we keep both — written for a buyer who has read enough terms to be tired of them.":
+      "Una cotización es una promesa con fecha. Estos seis apartados explican cómo cumplimos las dos cosas: escritos para un comprador que ya está cansado de leer condiciones.",
+    "Applies to every order": "Aplica a cada pedido",
+    "Governing law: Shenzhen": "Ley aplicable: Shenzhen",
+
+    "Quotation": "Cotización",
+    "Every quote is built from the files you send and the quantity you ask for. Change either, and the number changes with it — that is not a negotiating position, it is how the panel is priced.":
+      "Cada cotización se calcula con los archivos que envías y la cantidad que pides. Cambia cualquiera de los dos y el número cambia con él: no es una postura de negociación, es cómo se cotiza el panel.",
+    "A quote is valid for seven days, because copper, laminate and air freight move faster than a purchase order sometimes does. Setup, tooling, electrical test and packaging are already inside the unit price. If a line is not in the quote, it is not in the price.":
+      "Una cotización vale siete días, porque el cobre, el laminado y el flete aéreo a veces se mueven más rápido que una orden de compra. El setup, los útiles, el test eléctrico y el embalaje ya están dentro del precio unitario. Si un concepto no está en la cotización, no está en el precio.",
+    "All prices are in US dollars, ex our Shenzhen floor unless the quote says DDP.":
+      "Todos los precios van en dólares, ex fábrica Shenzhen salvo que la cotización indique DDP.",
+    "Orders and payment": "Pedidos y pago",
+    "Orders & payment": "Pedidos y pago",
+    "An order starts when three things are in hand: a written PO that matches the quote, the final files, and the payment the quote asks for. Prototypes are paid in full before the line is booked. Production runs are 50% deposit, with the balance before shipment.":
+      "Un pedido empieza cuando hay tres cosas en mano: una orden de compra escrita que coincida con la cotización, los archivos finales y el pago que pide la cotización. Los prototipos se pagan completos antes de reservar línea. En producción, 50% de anticipo y el saldo antes del envío.",
+    "Bank transfer is the default. Card and PayPal work too; the processor's fee is shown at checkout rather than buried in the unit price.":
+      "La transferencia bancaria es lo habitual. Tarjeta y PayPal también sirven; la comisión del procesador se muestra al pagar, no se esconde en el precio unitario.",
+    "Lead time": "Plazo de entrega",
+    "The clock starts when the files are final and the payment has landed — not when the first email arrives. Samples leave in 24–72 hours. A production run takes 5–7 working days. DDP delivery adds 3–5 days in transit.":
+      "El reloj arranca cuando los archivos son finales y el pago ha llegado, no cuando entra el primer correo. Las muestras salen en 24–72 horas. Una tirada de producción toma 5–7 días laborables. El envío DDP suma 3–5 días de tránsito.",
+    "If your files change after the line is booked, the date moves with them. We tell you the new date the same day, not the day before shipment.":
+      "Si tus archivos cambian después de reservar la línea, la fecha se mueve con ellos. Te damos la nueva fecha el mismo día, no la víspera del envío.",
+    "What each stage takes, from final files to delivery": "Cuánto toma cada etapa, de archivos finales a entrega",
+    "Stage": "Etapa",
+    "Clock starts": "Arranca con",
+    "Files received": "Archivos recibidos",
+    "4 hours": "4 horas",
+    "Samples": "Muestras",
+    "Files final + payment": "Archivos finales + pago",
+    "Deposit + final files": "Anticipo + archivos finales",
+    "DDP delivery": "Entrega DDP",
+    "Shipment handed to carrier": "Envío entregado al transportista",
+    "Quality and after-sales": "Calidad y posventa",
+    "Quality & after-sales": "Calidad y posventa",
+    "Boards are built and inspected to IPC-A-600 class 2; assemblies to IPC-A-610 class 2. The inspection record ships with the lot. If a board does not meet that standard, tell us within 30 days of delivery and quote the lot number.":
+      "Las placas se fabrican e inspeccionan según IPC-A-600 clase 2; los ensamblajes según IPC-A-610 clase 2. El registro de inspección viaja con el lote. Si una placa no cumple, avísanos en 30 días desde la entrega y cita el número de lote.",
+    "We rework or remake the affected boards, and we pay the freight on the return. Our liability stops at the value of the invoice for that lot: we cannot cover the cost of a product built around the board, and we are not responsible for a design error that was already in the files we were asked to build.":
+      "Retrabajamos o rehacemos las placas afectadas y pagamos el flete de retorno. Nuestra responsabilidad termina en el valor de la factura de ese lote: no cubrimos el costo de un producto construido alrededor de la placa, ni respondemos por un error de diseño que ya venía en los archivos.",
+    "Files and intellectual property": "Archivos y propiedad intelectual",
+    "Files & IP": "Archivos y PI",
+    "The Gerbers, the BOM and the drawings stay yours. We use them to quote your inquiry and to build your order, and for nothing else — no reuse, no resale, no case study without a written yes from you.":
+      "Los Gerbers, el BOM y los planos siguen siendo tuyos. Los usamos para cotizar tu consulta y fabricar tu pedido, y para nada más: sin reutilizar, sin revender, sin caso de estudio salvo un sí por escrito.",
+    "If you need an NDA before the first upload, ask; it is signed before anything is opened.":
+      "Si necesitas un NDA antes de la primera subida, pídelo; se firma antes de abrir nada.",
+    "Changes and contact": "Cambios y contacto",
+    "Changes & contact": "Cambios y contacto",
+    "If these terms change, the date at the top changes with them. An order already accepted keeps the terms it was quoted under.":
+      "Si estas condiciones cambian, la fecha de arriba cambia con ellas. Un pedido ya aceptado conserva las condiciones con las que se cotizó.",
+    "Questions about any section above go to the mailbox below. We answer in English, Chinese and Spanish.":
+      "Las dudas sobre cualquier apartado van al buzón de abajo. Respondemos en inglés, chino y español.",
+    "Start with a quote": "Empieza con una cotización",
+    "Seven days is longer than most.": "Siete días es más de lo que da la mayoría.",
+
+    "Error 404": "Error 404",
+    "Page not found": "Página no encontrada",
+    "The link is old, or the page moved. Nothing is broken in your browser — there is simply no pad at this address.":
+      "El enlace es viejo o la página se movió. Tu navegador no está roto: simplemente no hay pad en esta dirección.",
+    "Back to Home": "Volver al inicio",
+    "Or ask us directly": "O pregúntanos directamente",
+    "Fig. 16": "Fig. 16",
+    "Routed all the way across, and then nothing to land on.":
+      "Ruteado de lado a lado, y al final nada donde aterrizar.",
+    "Where to go instead": "A dónde ir en su lugar",
+    "4 routes": "4 rutas",
+    "Design guides": "Guías de diseño",
+    "Stackups, the five numbers we need, and where prototypes fail first.":
+      "Stackups, los cinco números que necesitamos y dónde fallan primero los prototipos.",
+    "Shop-floor notes, read in place, no separate pages.":
+      "Notas de taller, se leen aquí mismo, sin páginas aparte.",
+    "Send a Gerber and get a price back in about four hours.":
+      "Manda un Gerber y recibe precio en unas cuatro horas.",
+    "MOQ, files, freight, payment — answered up front.":
+      "MOQ, archivos, flete, pago: todo respondido de entrada.",
+    "Sent here by a link on our own site? Tell us:":
+      "¿Te trajo aquí un enlace de nuestro propio sitio? Cuéntanos:"
+  };
+
+  if (!window.JLUMI_I18N) return;
+  Object.assign(window.JLUMI_I18N.zh, zh);
+  Object.assign(window.JLUMI_I18N.es, es);
+})();
+
+  </script>
+  <script>
 /* JLumi — complete single-page brochure, multilingual. No dependencies. */
 (function () {
   "use strict";
@@ -4863,6 +5178,48 @@ Object.assign(window.JLUMI_I18N.es, {
     es: {
       title: "JLumi — La pregunta del paso de 0,4 mm",
       desc: "Rutear desde un BGA de 0,4 mm, la vía que hay que usar y si el diseño es fabricable con 50 piezas en vez de 5.000."
+    }
+  };
+  PAGE_META["privacy"] = {
+    en: {
+      title: "JLumi — Privacy Policy",
+      desc: "What we collect, why we hold it, who else sees it, how long it stays and how to have it removed."
+    },
+    zh: {
+      title: "JLumi — 隐私政策",
+      desc: "我们收什么、为什么留着、还有谁看得到、保存多久，以及怎么让这些资料被删掉。"
+    },
+    es: {
+      title: "JLumi — Política de privacidad",
+      desc: "Qué recogemos, por qué lo guardamos, quién más lo ve, cuánto tiempo se conserva y cómo pedir su eliminación."
+    }
+  };
+  PAGE_META["terms"] = {
+    en: {
+      title: "JLumi — Terms of Service",
+      desc: "Quotation, orders, payment, lead time and after-sales: the six sections an order runs on."
+    },
+    zh: {
+      title: "JLumi — 服务条款",
+      desc: "报价、订单与付款、交期、售后、文件归属与联系方式：一张订单走的六条规则。"
+    },
+    es: {
+      title: "JLumi — Términos del servicio",
+      desc: "Cotización, pedidos, pago, plazos y posventa: las seis reglas con las que trabaja un pedido."
+    }
+  };
+  PAGE_META["notfound"] = {
+    en: {
+      title: "JLumi — Page not found",
+      desc: "This page is not on the board. Back to the home page, or jump to guides, blog, quote and FAQ."
+    },
+    zh: {
+      title: "JLumi — 页面不存在",
+      desc: "这页不在板子上。回首页，或者直接去看选型指南、博客、报价和常见问题。"
+    },
+    es: {
+      title: "JLumi — Página no encontrada",
+      desc: "Esta página no está en la placa. Vuelve al inicio o salta a guías, blog, cotización y preguntas."
     }
   };
 
