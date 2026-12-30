@@ -2624,6 +2624,7 @@ button { color: inherit; }
           <li><a class="nav-link" href="faq.html">FAQ</a></li>
           <li><a class="nav-link" href="how-it-works.html">How it works</a></li>
           <li><a class="nav-link" href="shipping.html">Shipping</a></li>
+          <li><a class="nav-link" href="price.html">Price</a></li>
           <li><a class="nav-link" href="quote.html">Quote</a></li>
         </ul>
         <a class="nav-cta nav-cta-mobile" href="#view-contact">Get a quote</a>
@@ -3162,6 +3163,7 @@ button { color: inherit; }
             <li><a href="how-it-works.html">How it works</a></li>
             <li><a href="shipping.html">Shipping</a></li>
             <li><a href="quote.html">Quote</a></li>
+            <li><a href="price.html">Price</a></li>
             <li><a href="privacy.html">Privacy Policy</a></li>
             <li><a href="terms.html">Terms of Service</a></li>
             <li><a href="#view-contact">Contact</a></li>
@@ -5010,6 +5012,185 @@ Object.assign(window.JLUMI_I18N.es, {
 
   </script>
   <script>
+/* Day 5 optional — instant price bench dictionaries (zh + es) */
+(function () {
+  var zh = {
+    "Price": "价格",
+    "Instant price": "即时报价",
+    "Price it before you ask.": "先自己算，再开口问。",
+    "Five choices, one number, and the arithmetic printed line by line. This is the same bench we run at the process desk — only it answers in a second instead of an email.":
+      "五个选项，一个数字，每一步算账都摊开给你看。这就是工艺台上那张算价表——只不过它一秒就答，不用等邮件。",
+    "Reference": "参考",
+    "US dollars": "美元",
+    "Ex Shenzhen": "深圳出厂",
+    "Not a quotation": "不是报价单",
+
+    "Layers": "层数",
+    "Two is the cheap one. Six is where fine-pitch BGA starts to ask.":
+      "两层最便宜。六层开始，细间距 BGA 就要提要求了。",
+    "Thickness": "板厚",
+    "1.6 mm is the standard. Thin boards cost more to hold flat.":
+      "1.6 mm 是标准。板越薄，压平越费事，价格也越高。",
+    "Board size": "板子尺寸",
+    "Finished outline of one board, in millimetres. 5 to 600.":
+      "单块板成型后的外形尺寸，单位毫米，5 到 600。",
+    "Quantity": "数量",
+    "Tooling is paid once. The unit price falls as the run grows.":
+      "工装只收一次。做得多，单价往下走。",
+    "Surface finish": "表面处理",
+    "Tin is standard. Gold buys a flat pad and a longer shelf life.":
+      "喷锡是标配。沉金换来平整的焊盘和更长的存放期。",
+
+    "No email, no form, no cookie: the arithmetic runs in your browser and nothing is sent until you press the button below.":
+      "不要邮箱、不填表单、不种 cookie：账在你自己的浏览器里算，只有按下下面那个按钮，东西才会发出去。",
+    "What we collect": "我们收什么",
+
+    "Reference ticket": "参考小票",
+    "Area, per board": "单板面积",
+    "Base board": "板料基价",
+    "Finish": "表面",
+    "Subtotal": "小计",
+    "Volume": "批量",
+    "Tooling, once": "工装费，一次",
+    "Tooling": "工装",
+    "Reference price": "参考价",
+    "/ board": "/ 块",
+    "Board": "板料",
+    "Lead time": "交期",
+    "Send this spec to the quote form": "把这套参数送进询盘表",
+    "Copy the spec": "复制这套参数",
+    "Reference only. The quotation we sign is the number that counts.":
+      "仅供参考。最终以我们签字的那张报价单为准。",
+
+    "The arithmetic": "算账过程",
+    "How the number is built": "这个数是怎么来的",
+    "Four rules, applied in this order. Nothing else touches the price — no rush fee hidden in a line item, no \"contact us\" for the real number.":
+      "四条规则，按这个顺序算。别的什么都不加价——没有藏在某个名目里的加急费，也不会让你“联系我们”才给真数。",
+    "Area first": "先算面积",
+    "Width × height × quantity, converted to square metres. The panel is bought by area, so it is priced by area.":
+      "长 × 宽 × 数量，换算成平方米。板料按面积买进来，所以按面积报价。",
+    "Then the layer count": "再算层数",
+    "Every stackup has its own rate per square metre. Doubling the copper and the laminations is not a rounding error.":
+      "每种叠层有自己的每平米单价。铜和压合层数翻倍，这不是四舍五入能盖掉的事。",
+    "Then the finish": "再算表面处理",
+    "Tin is 1.00, OSP 1.03, immersion silver 1.22, ENIG 1.45. Gold on every pad is the single biggest line on a small board.":
+      "喷锡 1.00、OSP 1.03、沉银 1.22、沉金 1.45。小板子上，满板沉金就是最贵的那一项。",
+    "Then the run": "最后算批量",
+    "Tooling is charged once per order; the unit cost falls 6, 14, 21 and 28 percent at 10, 50, 200 and 500 pieces.":
+      "工装每张订单只收一次；做到 10、50、200、500 片，单件成本分别降 6%、14%、21%、28%。",
+    "USD per m²": "美元 / 平方米",
+    "Where it belongs": "适合用在",
+    "Single-sided controls, LED strips, cheap prototypes":
+      "单面控制板、灯带、便宜的样板",
+    "Most prototypes and most products under 10 layers of logic":
+      "多数样板，以及十层以内逻辑的大多数产品",
+    "Fine-pitch BGA, impedance control, one solid ground plane":
+      "细间距 BGA、阻抗控制、一整层实心地",
+    "Dense digital boards, 0.4 mm pitch, two ground planes":
+      "高密度数字板、0.4 mm 间距、两层地",
+    "Below $60 the ticket rounds up to $60 — the floor is the floor, and it is still cheaper than a week of emails.":
+      "不足 60 美元按 60 美元算——地板价就是地板价，而且它还是比来回发一周邮件便宜。",
+
+    "Next step": "下一步",
+    "Send the spec. We confirm the number.": "把参数发过来，我们把数字定下来。",
+    "The bench gives you the arithmetic in a second. An engineer gives you the quotation — with the DFM notes, the actual freight lane and a date — inside four business hours.":
+      "算价表一秒给你算术，工程师给你报价——带 DFM 意见、真实的运输路线和一个日期——四个工作小时内。",
+    "Open the quote form": "打开询盘表",
+    "How a quotation is priced": "报价是怎么定下来的"
+  };
+
+  var es = {
+    "Price": "Precio",
+    "Instant price": "Precio al instante",
+    "Price it before you ask.": "Calcúlalo antes de preguntar.",
+    "Five choices, one number, and the arithmetic printed line by line. This is the same bench we run at the process desk — only it answers in a second instead of an email.":
+      "Cinco elecciones, un número y la aritmética impresa línea por línea. Es la misma mesa de cálculo que usamos en proceso: solo que responde en un segundo y no en un correo.",
+    "Reference": "Referencia",
+    "US dollars": "Dólares",
+    "Ex Shenzhen": "Ex fábrica Shenzhen",
+    "Not a quotation": "No es una cotización",
+
+    "Layers": "Capas",
+    "Two is the cheap one. Six is where fine-pitch BGA starts to ask.":
+      "Dos es la barata. Con seis, el BGA de paso fino empieza a pedir cosas.",
+    "Thickness": "Grosor",
+    "1.6 mm is the standard. Thin boards cost more to hold flat.":
+      "1,6 mm es lo estándar. Las placas finas cuestan más de mantener planas.",
+    "Board size": "Tamaño de la placa",
+    "Finished outline of one board, in millimetres. 5 to 600.":
+      "Contorno final de una placa, en milímetros. De 5 a 600.",
+    "Quantity": "Cantidad",
+    "Tooling is paid once. The unit price falls as the run grows.":
+      "Los útiles se pagan una vez. El precio unitario baja al crecer la tirada.",
+    "Surface finish": "Acabado superficial",
+    "Tin is standard. Gold buys a flat pad and a longer shelf life.":
+      "El estaño es lo estándar. El oro compra un pad plano y más vida de estantería.",
+
+    "No email, no form, no cookie: the arithmetic runs in your browser and nothing is sent until you press the button below.":
+      "Sin correo, sin formulario, sin cookies: la cuenta se hace en tu navegador y nada se envía hasta que pulsas el botón de abajo.",
+    "What we collect": "Qué recogemos",
+
+    "Reference ticket": "Ticket de referencia",
+    "Area, per board": "Área por placa",
+    "Base board": "Placa base",
+    "Finish": "Acabado",
+    "Subtotal": "Subtotal",
+    "Volume": "Volumen",
+    "Tooling, once": "Útiles, una vez",
+    "Tooling": "Útiles",
+    "Reference price": "Precio de referencia",
+    "/ board": "/ placa",
+    "Board": "Placa",
+    "Lead time": "Plazo",
+    "Send this spec to the quote form": "Enviar esta ficha al formulario",
+    "Copy the spec": "Copiar la ficha",
+    "Reference only. The quotation we sign is the number that counts.":
+      "Solo referencia. La cotización que firmamos es el número que cuenta.",
+
+    "The arithmetic": "La aritmética",
+    "How the number is built": "Cómo se construye el número",
+    "Four rules, applied in this order. Nothing else touches the price — no rush fee hidden in a line item, no \"contact us\" for the real number.":
+      "Cuatro reglas, aplicadas en este orden. Nada más toca el precio: ni un recargo urgente escondido en un concepto, ni un «contáctenos» para el número real.",
+    "Area first": "Primero el área",
+    "Width × height × quantity, converted to square metres. The panel is bought by area, so it is priced by area.":
+      "Ancho × alto × cantidad, convertido a metros cuadrados. El panel se compra por área, así que se cotiza por área.",
+    "Then the layer count": "Después las capas",
+    "Every stackup has its own rate per square metre. Doubling the copper and the laminations is not a rounding error.":
+      "Cada stackup tiene su tarifa por metro cuadrado. Duplicar cobre y laminaciones no es un error de redondeo.",
+    "Then the finish": "Después el acabado",
+    "Tin is 1.00, OSP 1.03, immersion silver 1.22, ENIG 1.45. Gold on every pad is the single biggest line on a small board.":
+      "Estaño 1,00; OSP 1,03; plata 1,22; ENIG 1,45. El oro en cada pad es el concepto más caro de una placa pequeña.",
+    "Then the run": "Y al final la tirada",
+    "Tooling is charged once per order; the unit cost falls 6, 14, 21 and 28 percent at 10, 50, 200 and 500 pieces.":
+      "Los útiles se cobran una vez por pedido; el coste unitario baja 6, 14, 21 y 28 por ciento con 10, 50, 200 y 500 piezas.",
+    "USD per m²": "USD por m²",
+    "Where it belongs": "Dónde encaja",
+    "Single-sided controls, LED strips, cheap prototypes":
+      "Controles de una cara, tiras LED, prototipos baratos",
+    "Most prototypes and most products under 10 layers of logic":
+      "Casi todos los prototipos y casi todo producto con diez capas de lógica o menos",
+    "Fine-pitch BGA, impedance control, one solid ground plane":
+      "BGA de paso fino, control de impedancia, un plano de masa sólido",
+    "Dense digital boards, 0.4 mm pitch, two ground planes":
+      "Placas digitales densas, paso de 0,4 mm, dos planos de masa",
+    "Below $60 the ticket rounds up to $60 — the floor is the floor, and it is still cheaper than a week of emails.":
+      "Por debajo de 60 USD el ticket sube a 60: el suelo es el suelo, y aun así sale más barato que una semana de correos.",
+
+    "Next step": "Siguiente paso",
+    "Send the spec. We confirm the number.": "Envía la ficha. Nosotros fijamos el número.",
+    "The bench gives you the arithmetic in a second. An engineer gives you the quotation — with the DFM notes, the actual freight lane and a date — inside four business hours.":
+      "La mesa te da la aritmética en un segundo. Un ingeniero te da la cotización, con notas DFM, la ruta real de flete y una fecha, en cuatro horas hábiles.",
+    "Open the quote form": "Abrir el formulario",
+    "How a quotation is priced": "Cómo se arma una cotización"
+  };
+
+  if (!window.JLUMI_I18N) return;
+  Object.assign(window.JLUMI_I18N.zh, zh);
+  Object.assign(window.JLUMI_I18N.es, es);
+})();
+
+  </script>
+  <script>
 /* JLumi — complete single-page brochure, multilingual. No dependencies. */
 (function () {
   "use strict";
@@ -5220,6 +5401,20 @@ Object.assign(window.JLUMI_I18N.es, {
     es: {
       title: "JLumi — Página no encontrada",
       desc: "Esta página no está en la placa. Vuelve al inicio o salta a guías, blog, cotización y preguntas."
+    }
+  };
+  PAGE_META["price"] = {
+    en: {
+      title: "JLumi — Instant price",
+      desc: "Layers, thickness, size, quantity, finish: a reference price in US dollars, the lead time, and the arithmetic shown line by line."
+    },
+    zh: {
+      title: "JLumi — 即时报价",
+      desc: "层数、板厚、尺寸、数量、表面处理：立刻给出美元参考价和交期，把每一步算账都摊开给你看。"
+    },
+    es: {
+      title: "JLumi — Precio al instante",
+      desc: "Capas, grosor, tamaño, cantidad y acabado: precio de referencia en dólares, plazo y la aritmética línea por línea."
     }
   };
 

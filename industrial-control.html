@@ -4530,6 +4530,564 @@ html.anim-on .board-fig.is-in .fig-lab {
   .legal-table .ledger-table td:last-child { text-align: left; }
 }
 
+/* ---------- Instant price bench (day 5 · optional) ---------- */
+.pb-section { padding-block: clamp(2.4rem, 4.6vw, 3.8rem); }
+
+.pb-bench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: clamp(2rem, 4vw, 3.6rem);
+  align-items: start;
+}
+.pb-controls { display: grid; gap: clamp(1.35rem, 2.4vw, 1.9rem); }
+
+.pb-peek {
+  display: none;
+  grid-column: 1 / -1;
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  align-items: baseline;
+  gap: 0.7rem;
+  margin-bottom: 0.4rem;
+  padding: 0.6rem 0.8rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.pb-peek strong {
+  font-family: var(--display);
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+.pb-peek .pb-peek-days { margin-left: auto; color: var(--rust-light); }
+
+.pb-set { padding-top: 1.05rem; border-top: 1px solid var(--line); }
+.pb-set-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 0.9rem;
+}
+.pb-set-title {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(1.1rem, 1.45vw, 1.32rem);
+  font-weight: 400;
+  letter-spacing: -0.012em;
+  line-height: 1.2;
+}
+.pb-no {
+  color: var(--rust);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+.pb-set-note {
+  max-width: 30rem;
+  color: var(--fog);
+  font-size: 0.84rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.pb-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.pb-tile {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.72rem 0.8rem 0.68rem;
+  border: 1px solid rgba(16, 27, 50, 0.24);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 180ms var(--ease), border-color 180ms var(--ease), color 180ms var(--ease);
+}
+.pb-tile:hover { border-color: rgba(16, 27, 50, 0.6); }
+.pb-tile input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.pb-tile-n {
+  font-family: var(--display);
+  font-size: 1.28rem;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+.pb-tile-code { font-family: var(--mono); font-size: 0.82rem; letter-spacing: 0.02em; }
+.pb-tile-u {
+  color: var(--fog);
+  font-family: var(--mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: color 180ms var(--ease);
+}
+.pb-tile:has(input:checked) {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+.pb-tile:has(input:checked) .pb-tile-u { color: var(--rust-light); }
+.pb-tile:focus-within { outline: 2px solid var(--cobalt); outline-offset: 3px; }
+
+.pb-size {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: clamp(0.6rem, 1.6vw, 1.1rem);
+  align-items: end;
+}
+.pb-dim {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid rgba(16, 27, 50, 0.36);
+  transition: border-color 180ms var(--ease);
+}
+.pb-dim:focus-within { border-color: var(--ink); }
+.pb-dim-l {
+  color: var(--rust);
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+}
+.pb-dim input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.1rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+  line-height: 1.15;
+  text-align: left;
+  outline: none;
+  font-variant-numeric: tabular-nums;
+}
+.pb-dim-u {
+  color: var(--fog);
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+}
+.pb-dim-x {
+  padding-bottom: 0.75rem;
+  color: var(--fog);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+}
+
+.pb-qty {
+  display: grid;
+  grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+  gap: clamp(0.9rem, 2vw, 1.4rem);
+  align-items: end;
+}
+.pb-presets { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.pb-preset {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid rgba(16, 27, 50, 0.24);
+  background: none;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background 180ms var(--ease), border-color 180ms var(--ease), color 180ms var(--ease);
+}
+.pb-preset:hover { border-color: rgba(16, 27, 50, 0.6); }
+.pb-preset.is-on {
+  border-color: var(--rust);
+  background: var(--rust);
+  color: var(--paper);
+}
+
+.pb-privacy-line {
+  margin-top: 0.2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--fog);
+  font-size: 0.84rem;
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+.pb-privacy-line a {
+  margin-left: 0.35rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  transition: border-color 180ms var(--ease), color 180ms var(--ease);
+}
+.pb-privacy-line a:hover { border-color: var(--rust); color: var(--rust); }
+
+/* the ticket */
+.pb-ticket {
+  position: sticky;
+  top: calc(var(--header-height, 78px) + 1.4rem);
+  padding: clamp(1.15rem, 2vw, 1.6rem);
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+}
+.pb-ticket-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid rgba(16, 27, 50, 0.2);
+}
+.pb-kicker {
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.pb-rfq {
+  color: var(--fog);
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+}
+.pb-lines { margin: 0; padding: 0.85rem 0 0; }
+.pb-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.32rem;
+  color: var(--fog);
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+}
+.pb-line dt { margin: 0; }
+.pb-line dd { margin: 0; color: var(--ink); font-variant-numeric: tabular-nums; }
+.pb-x { margin-left: 0.25rem; color: var(--fog); opacity: 0.8; }
+.pb-v-add { color: var(--rust); }
+.pb-v-cut { color: var(--cobalt); }
+.pb-line-sub {
+  margin-top: 0.3rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(16, 27, 50, 0.18);
+  color: var(--ink);
+}
+.pb-line-sub dt { color: var(--ink); }
+
+.pb-total {
+  margin-top: 0.9rem;
+  padding-top: 0.95rem;
+  border-top: 2px solid var(--ink);
+}
+.pb-total-label {
+  color: var(--fog);
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.pb-total-num {
+  margin-top: 0.1rem;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(2.3rem, 4.4vw, 3.2rem);
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+  font-variant-numeric: tabular-nums;
+}
+.pb-unit {
+  margin-top: 0.15rem;
+  color: var(--fog);
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.05em;
+}
+
+.pb-bar {
+  display: flex;
+  height: 7px;
+  margin-top: 1.1rem;
+  background: rgba(16, 27, 50, 0.08);
+  overflow: hidden;
+}
+.pb-bar-seg { width: 0; height: 100%; transition: width 420ms var(--ease); }
+#pb-bar-board { background: var(--ink); }
+#pb-bar-fin { background: var(--rust); }
+#pb-bar-tool { background: var(--cobalt); }
+.pb-legend {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.45rem;
+  color: var(--fog);
+  font-family: var(--mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.pb-lg::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 0.35rem;
+  vertical-align: 1px;
+}
+.pb-lg-board::before { background: var(--ink); }
+.pb-lg-fin::before { background: var(--rust); }
+.pb-lg-tool::before { background: var(--cobalt); }
+
+.pb-days {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(16, 27, 50, 0.18);
+  color: var(--fog);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.pb-days strong {
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 1.12rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.pb-actions { display: grid; gap: 0.5rem; margin-top: 1.1rem; }
+.pb-send {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.82rem 0.95rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background 200ms var(--ease);
+}
+.pb-send:hover { background: var(--rust); }
+.pb-send svg { flex: 0 0 auto; }
+.pb-copy {
+  padding: 0.66rem 0.95rem;
+  border: 1px solid rgba(16, 27, 50, 0.3);
+  background: none;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 180ms var(--ease), color 180ms var(--ease);
+}
+.pb-copy:hover { border-color: var(--ink); color: var(--ink); }
+.pb-fine {
+  margin-top: 0.85rem;
+  color: var(--fog);
+  font-family: var(--display);
+  font-size: 0.78rem;
+  font-style: italic;
+  line-height: 1.5;
+}
+.pb-toast {
+  margin-top: 0.4rem;
+  color: var(--cobalt);
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+  word-break: break-word;
+}
+.pb-toast:empty { display: none; }
+
+/* the arithmetic */
+.pb-mathsec { padding-block: clamp(2.6rem, 5vw, 4rem); }
+.pb-math {
+  display: grid;
+  grid-template-columns: minmax(0, 0.74fr) minmax(0, 1.26fr);
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: start;
+}
+.pb-h2 {
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(1.7rem, 2.6vw, 2.15rem);
+  font-weight: 400;
+  letter-spacing: -0.016em;
+  line-height: 1.1;
+}
+.pb-p {
+  margin-top: 0.7rem;
+  max-width: 28rem;
+  color: var(--fog);
+  font-size: 0.94rem;
+  line-height: 1.66;
+  text-wrap: pretty;
+}
+.pb-rules {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.pb-rules li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: baseline;
+  padding-block: 1.05rem;
+  border-bottom: 1px solid var(--line);
+}
+.pb-rule-no {
+  padding-top: 0.2rem;
+  color: var(--rust);
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+}
+.pb-rule-body h3 {
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(1.02rem, 1.3vw, 1.14rem);
+  font-weight: 400;
+  line-height: 1.22;
+}
+.pb-rule-body p {
+  margin-top: 0.26rem;
+  color: var(--fog);
+  font-size: 0.87rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.pb-rule-val {
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.pb-rate { margin-top: clamp(1.8rem, 3.6vw, 2.8rem); }
+.pb-rate table { width: 100%; }
+.pb-note {
+  margin-top: 0.85rem;
+  color: var(--fog);
+  font-size: 0.84rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+/* closing band */
+.pb-end {
+  margin-top: clamp(2rem, 4.5vw, 3.4rem);
+  padding-block: clamp(2.8rem, 5.5vw, 4.4rem);
+  background: var(--navy);
+  color: var(--paper);
+}
+.pb-end-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(2rem, 4vw, 3.6rem);
+  align-items: end;
+}
+.pb-end-title {
+  margin-top: 0.2rem;
+  max-width: 17ch;
+  color: var(--paper);
+  font-family: var(--display);
+  font-size: clamp(1.9rem, 3.4vw, 2.9rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.06;
+}
+.pb-end-p {
+  max-width: 34rem;
+  color: var(--on-dark-muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+.pb-end-act {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.3rem;
+  align-items: center;
+  margin-top: 1.4rem;
+}
+.pb-end-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.82rem 1.05rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background 200ms var(--ease), color 200ms var(--ease);
+}
+.pb-end-btn:hover { background: var(--rust); color: var(--paper); }
+.pb-end-link {
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(252, 245, 232, 0.4);
+}
+.pb-end-link:hover { border-color: var(--rust-light); color: var(--rust-light); }
+
+@media (max-width: 1000px) {
+  .pb-bench { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
+  .pb-peek { display: flex; }
+  .pb-ticket { position: static; }
+  .pb-math { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+  .pb-end-grid { grid-template-columns: minmax(0, 1fr); align-items: start; }
+}
+
+@media (max-width: 640px) {
+  .pb-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pb-set-head { display: block; }
+  .pb-set-note { margin-top: 0.3rem; max-width: none; }
+  .pb-qty { grid-template-columns: minmax(0, 1fr); }
+  .pb-qty .pb-presets { margin-top: -0.2rem; }
+  .pb-rules li { grid-template-columns: 1.5rem minmax(0, 1fr); gap: 0.7rem; }
+  .pb-rule-val { grid-column: 2; padding-top: 0.3rem; color: var(--fog); }
+  .pb-ticket { padding: 1rem; }
+}
+
 </style>
 
   <script>
@@ -4582,6 +5140,7 @@ html.anim-on .board-fig.is-in .fig-lab {
           <li><a class="nav-link" href="faq.html">FAQ</a></li>
           <li><a class="nav-link" href="how-it-works.html">How it works</a></li>
           <li><a class="nav-link" href="shipping.html">Shipping</a></li>
+          <li><a class="nav-link" href="price.html">Price</a></li>
           <li><a class="nav-link" href="quote.html">Quote</a></li>
         </ul>
         <a class="nav-cta nav-cta-mobile" href="index.html#view-contact">Get a quote</a>
@@ -4832,6 +5391,7 @@ html.anim-on .board-fig.is-in .fig-lab {
             <li><a href="how-it-works.html">How it works</a></li>
             <li><a href="shipping.html">Shipping</a></li>
             <li><a href="quote.html">Quote</a></li>
+            <li><a href="price.html">Price</a></li>
             <li><a href="privacy.html">Privacy Policy</a></li>
             <li><a href="terms.html">Terms of Service</a></li>
             <li><a href="index.html#view-contact">Contact</a></li>
@@ -6680,6 +7240,185 @@ Object.assign(window.JLUMI_I18N.es, {
 
   </script>
   <script>
+/* Day 5 optional — instant price bench dictionaries (zh + es) */
+(function () {
+  var zh = {
+    "Price": "价格",
+    "Instant price": "即时报价",
+    "Price it before you ask.": "先自己算，再开口问。",
+    "Five choices, one number, and the arithmetic printed line by line. This is the same bench we run at the process desk — only it answers in a second instead of an email.":
+      "五个选项，一个数字，每一步算账都摊开给你看。这就是工艺台上那张算价表——只不过它一秒就答，不用等邮件。",
+    "Reference": "参考",
+    "US dollars": "美元",
+    "Ex Shenzhen": "深圳出厂",
+    "Not a quotation": "不是报价单",
+
+    "Layers": "层数",
+    "Two is the cheap one. Six is where fine-pitch BGA starts to ask.":
+      "两层最便宜。六层开始，细间距 BGA 就要提要求了。",
+    "Thickness": "板厚",
+    "1.6 mm is the standard. Thin boards cost more to hold flat.":
+      "1.6 mm 是标准。板越薄，压平越费事，价格也越高。",
+    "Board size": "板子尺寸",
+    "Finished outline of one board, in millimetres. 5 to 600.":
+      "单块板成型后的外形尺寸，单位毫米，5 到 600。",
+    "Quantity": "数量",
+    "Tooling is paid once. The unit price falls as the run grows.":
+      "工装只收一次。做得多，单价往下走。",
+    "Surface finish": "表面处理",
+    "Tin is standard. Gold buys a flat pad and a longer shelf life.":
+      "喷锡是标配。沉金换来平整的焊盘和更长的存放期。",
+
+    "No email, no form, no cookie: the arithmetic runs in your browser and nothing is sent until you press the button below.":
+      "不要邮箱、不填表单、不种 cookie：账在你自己的浏览器里算，只有按下下面那个按钮，东西才会发出去。",
+    "What we collect": "我们收什么",
+
+    "Reference ticket": "参考小票",
+    "Area, per board": "单板面积",
+    "Base board": "板料基价",
+    "Finish": "表面",
+    "Subtotal": "小计",
+    "Volume": "批量",
+    "Tooling, once": "工装费，一次",
+    "Tooling": "工装",
+    "Reference price": "参考价",
+    "/ board": "/ 块",
+    "Board": "板料",
+    "Lead time": "交期",
+    "Send this spec to the quote form": "把这套参数送进询盘表",
+    "Copy the spec": "复制这套参数",
+    "Reference only. The quotation we sign is the number that counts.":
+      "仅供参考。最终以我们签字的那张报价单为准。",
+
+    "The arithmetic": "算账过程",
+    "How the number is built": "这个数是怎么来的",
+    "Four rules, applied in this order. Nothing else touches the price — no rush fee hidden in a line item, no \"contact us\" for the real number.":
+      "四条规则，按这个顺序算。别的什么都不加价——没有藏在某个名目里的加急费，也不会让你“联系我们”才给真数。",
+    "Area first": "先算面积",
+    "Width × height × quantity, converted to square metres. The panel is bought by area, so it is priced by area.":
+      "长 × 宽 × 数量，换算成平方米。板料按面积买进来，所以按面积报价。",
+    "Then the layer count": "再算层数",
+    "Every stackup has its own rate per square metre. Doubling the copper and the laminations is not a rounding error.":
+      "每种叠层有自己的每平米单价。铜和压合层数翻倍，这不是四舍五入能盖掉的事。",
+    "Then the finish": "再算表面处理",
+    "Tin is 1.00, OSP 1.03, immersion silver 1.22, ENIG 1.45. Gold on every pad is the single biggest line on a small board.":
+      "喷锡 1.00、OSP 1.03、沉银 1.22、沉金 1.45。小板子上，满板沉金就是最贵的那一项。",
+    "Then the run": "最后算批量",
+    "Tooling is charged once per order; the unit cost falls 6, 14, 21 and 28 percent at 10, 50, 200 and 500 pieces.":
+      "工装每张订单只收一次；做到 10、50、200、500 片，单件成本分别降 6%、14%、21%、28%。",
+    "USD per m²": "美元 / 平方米",
+    "Where it belongs": "适合用在",
+    "Single-sided controls, LED strips, cheap prototypes":
+      "单面控制板、灯带、便宜的样板",
+    "Most prototypes and most products under 10 layers of logic":
+      "多数样板，以及十层以内逻辑的大多数产品",
+    "Fine-pitch BGA, impedance control, one solid ground plane":
+      "细间距 BGA、阻抗控制、一整层实心地",
+    "Dense digital boards, 0.4 mm pitch, two ground planes":
+      "高密度数字板、0.4 mm 间距、两层地",
+    "Below $60 the ticket rounds up to $60 — the floor is the floor, and it is still cheaper than a week of emails.":
+      "不足 60 美元按 60 美元算——地板价就是地板价，而且它还是比来回发一周邮件便宜。",
+
+    "Next step": "下一步",
+    "Send the spec. We confirm the number.": "把参数发过来，我们把数字定下来。",
+    "The bench gives you the arithmetic in a second. An engineer gives you the quotation — with the DFM notes, the actual freight lane and a date — inside four business hours.":
+      "算价表一秒给你算术，工程师给你报价——带 DFM 意见、真实的运输路线和一个日期——四个工作小时内。",
+    "Open the quote form": "打开询盘表",
+    "How a quotation is priced": "报价是怎么定下来的"
+  };
+
+  var es = {
+    "Price": "Precio",
+    "Instant price": "Precio al instante",
+    "Price it before you ask.": "Calcúlalo antes de preguntar.",
+    "Five choices, one number, and the arithmetic printed line by line. This is the same bench we run at the process desk — only it answers in a second instead of an email.":
+      "Cinco elecciones, un número y la aritmética impresa línea por línea. Es la misma mesa de cálculo que usamos en proceso: solo que responde en un segundo y no en un correo.",
+    "Reference": "Referencia",
+    "US dollars": "Dólares",
+    "Ex Shenzhen": "Ex fábrica Shenzhen",
+    "Not a quotation": "No es una cotización",
+
+    "Layers": "Capas",
+    "Two is the cheap one. Six is where fine-pitch BGA starts to ask.":
+      "Dos es la barata. Con seis, el BGA de paso fino empieza a pedir cosas.",
+    "Thickness": "Grosor",
+    "1.6 mm is the standard. Thin boards cost more to hold flat.":
+      "1,6 mm es lo estándar. Las placas finas cuestan más de mantener planas.",
+    "Board size": "Tamaño de la placa",
+    "Finished outline of one board, in millimetres. 5 to 600.":
+      "Contorno final de una placa, en milímetros. De 5 a 600.",
+    "Quantity": "Cantidad",
+    "Tooling is paid once. The unit price falls as the run grows.":
+      "Los útiles se pagan una vez. El precio unitario baja al crecer la tirada.",
+    "Surface finish": "Acabado superficial",
+    "Tin is standard. Gold buys a flat pad and a longer shelf life.":
+      "El estaño es lo estándar. El oro compra un pad plano y más vida de estantería.",
+
+    "No email, no form, no cookie: the arithmetic runs in your browser and nothing is sent until you press the button below.":
+      "Sin correo, sin formulario, sin cookies: la cuenta se hace en tu navegador y nada se envía hasta que pulsas el botón de abajo.",
+    "What we collect": "Qué recogemos",
+
+    "Reference ticket": "Ticket de referencia",
+    "Area, per board": "Área por placa",
+    "Base board": "Placa base",
+    "Finish": "Acabado",
+    "Subtotal": "Subtotal",
+    "Volume": "Volumen",
+    "Tooling, once": "Útiles, una vez",
+    "Tooling": "Útiles",
+    "Reference price": "Precio de referencia",
+    "/ board": "/ placa",
+    "Board": "Placa",
+    "Lead time": "Plazo",
+    "Send this spec to the quote form": "Enviar esta ficha al formulario",
+    "Copy the spec": "Copiar la ficha",
+    "Reference only. The quotation we sign is the number that counts.":
+      "Solo referencia. La cotización que firmamos es el número que cuenta.",
+
+    "The arithmetic": "La aritmética",
+    "How the number is built": "Cómo se construye el número",
+    "Four rules, applied in this order. Nothing else touches the price — no rush fee hidden in a line item, no \"contact us\" for the real number.":
+      "Cuatro reglas, aplicadas en este orden. Nada más toca el precio: ni un recargo urgente escondido en un concepto, ni un «contáctenos» para el número real.",
+    "Area first": "Primero el área",
+    "Width × height × quantity, converted to square metres. The panel is bought by area, so it is priced by area.":
+      "Ancho × alto × cantidad, convertido a metros cuadrados. El panel se compra por área, así que se cotiza por área.",
+    "Then the layer count": "Después las capas",
+    "Every stackup has its own rate per square metre. Doubling the copper and the laminations is not a rounding error.":
+      "Cada stackup tiene su tarifa por metro cuadrado. Duplicar cobre y laminaciones no es un error de redondeo.",
+    "Then the finish": "Después el acabado",
+    "Tin is 1.00, OSP 1.03, immersion silver 1.22, ENIG 1.45. Gold on every pad is the single biggest line on a small board.":
+      "Estaño 1,00; OSP 1,03; plata 1,22; ENIG 1,45. El oro en cada pad es el concepto más caro de una placa pequeña.",
+    "Then the run": "Y al final la tirada",
+    "Tooling is charged once per order; the unit cost falls 6, 14, 21 and 28 percent at 10, 50, 200 and 500 pieces.":
+      "Los útiles se cobran una vez por pedido; el coste unitario baja 6, 14, 21 y 28 por ciento con 10, 50, 200 y 500 piezas.",
+    "USD per m²": "USD por m²",
+    "Where it belongs": "Dónde encaja",
+    "Single-sided controls, LED strips, cheap prototypes":
+      "Controles de una cara, tiras LED, prototipos baratos",
+    "Most prototypes and most products under 10 layers of logic":
+      "Casi todos los prototipos y casi todo producto con diez capas de lógica o menos",
+    "Fine-pitch BGA, impedance control, one solid ground plane":
+      "BGA de paso fino, control de impedancia, un plano de masa sólido",
+    "Dense digital boards, 0.4 mm pitch, two ground planes":
+      "Placas digitales densas, paso de 0,4 mm, dos planos de masa",
+    "Below $60 the ticket rounds up to $60 — the floor is the floor, and it is still cheaper than a week of emails.":
+      "Por debajo de 60 USD el ticket sube a 60: el suelo es el suelo, y aun así sale más barato que una semana de correos.",
+
+    "Next step": "Siguiente paso",
+    "Send the spec. We confirm the number.": "Envía la ficha. Nosotros fijamos el número.",
+    "The bench gives you the arithmetic in a second. An engineer gives you the quotation — with the DFM notes, the actual freight lane and a date — inside four business hours.":
+      "La mesa te da la aritmética en un segundo. Un ingeniero te da la cotización, con notas DFM, la ruta real de flete y una fecha, en cuatro horas hábiles.",
+    "Open the quote form": "Abrir el formulario",
+    "How a quotation is priced": "Cómo se arma una cotización"
+  };
+
+  if (!window.JLUMI_I18N) return;
+  Object.assign(window.JLUMI_I18N.zh, zh);
+  Object.assign(window.JLUMI_I18N.es, es);
+})();
+
+  </script>
+  <script>
 /* JLumi — complete single-page brochure, multilingual. No dependencies. */
 (function () {
   "use strict";
@@ -6890,6 +7629,20 @@ Object.assign(window.JLUMI_I18N.es, {
     es: {
       title: "JLumi — Página no encontrada",
       desc: "Esta página no está en la placa. Vuelve al inicio o salta a guías, blog, cotización y preguntas."
+    }
+  };
+  PAGE_META["price"] = {
+    en: {
+      title: "JLumi — Instant price",
+      desc: "Layers, thickness, size, quantity, finish: a reference price in US dollars, the lead time, and the arithmetic shown line by line."
+    },
+    zh: {
+      title: "JLumi — 即时报价",
+      desc: "层数、板厚、尺寸、数量、表面处理：立刻给出美元参考价和交期，把每一步算账都摊开给你看。"
+    },
+    es: {
+      title: "JLumi — Precio al instante",
+      desc: "Capas, grosor, tamaño, cantidad y acabado: precio de referencia en dólares, plazo y la aritmética línea por línea."
     }
   };
 
